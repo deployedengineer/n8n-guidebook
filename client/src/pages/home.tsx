@@ -92,15 +92,15 @@ export default function Home() {
           <motion.h1 
             variants={itemVariants}
             className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/50"
-          >            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Vision to Value.</span>
+          >       Transforming <br/>     <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Vision to Value.</span>
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p 
             variants={itemVariants}
-            className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mb-12 leading-relaxed"
+            className="text-xl md:text-2xl text-foreground font-dark max-w-3xl mb-12 leading-relaxed"
           >
-            <b></b>In the AI age, deployment is the difference between promise and profit.</motion.p></b>
+            In the AI age, deployment is the difference between promise and profit.
           </motion.p>
 
           {/* Services Grid */}
