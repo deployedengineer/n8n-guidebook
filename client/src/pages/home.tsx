@@ -52,7 +52,6 @@ export default function Home() {
               deployed.engineer
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Forward Deployed
             </span>
           </div>
         </motion.div>
@@ -78,23 +77,22 @@ export default function Home() {
           className="max-w-5xl"
         >
           {/* Status Pill */}
-          <motion.div variants={itemVariants} className="mb-8">
+          {/*
+          <motion.div variants={itemVariants} className="mb-8"> 
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono tracking-widest uppercase backdrop-blur-sm shadow-[0_0_10px_-3px_var(--color-primary)]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              System Online
+              Systems Functional
             </span>
           </motion.div>
-
+      */}
           {/* Headline */}
           <motion.h1 
             variants={itemVariants}
             className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/50"
-          >
-            Engineering <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">the Future.</span>
+          >            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Vision to Value.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -102,7 +100,7 @@ export default function Home() {
             variants={itemVariants}
             className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mb-12 leading-relaxed"
           >
-            We embed elite Forward Deployed Engineers to deliver training, enablement, and hackathons—establishing your Best Practice Centre of Excellence.
+            In the AI age, deployment is the difference between promise and profit.
           </motion.p>
 
           {/* Services Grid */}
