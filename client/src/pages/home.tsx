@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronRight, Terminal, Cpu, Network } from "lucide-react";
+import { ChevronRight, Terminal, Brain, Rocket, Target, Code } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_dark_geometric_network_with_glowing_blue_lines.png";
 
 export default function Home() {
@@ -8,7 +8,7 @@ export default function Home() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.1,
         delayChildren: 0.3,
       },
     },
@@ -19,7 +19,7 @@ export default function Home() {
     visible: {
       y: 0,
       opacity: 1,
-      transition: { duration: 0.8 },
+      transition: { duration: 0.8, ease: "easeOut" },
     },
   };
 
@@ -83,33 +83,57 @@ export default function Home() {
           {/* Subheadline */}
           <motion.p 
             variants={itemVariants}
-            className="text-xl md:text-2xl text-muted-foreground font-light max-w-2xl mb-12 leading-relaxed"
+            className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mb-12 leading-relaxed"
           >
-            We embed elite Forward Deployed Engineers directly into your team, 
-            accelerating AI adoption and turning technical complexity into competitive advantage.
+            We embed elite Forward Deployed Engineers to deliver training, enablement, and hackathons—establishing your Best Practice Centre of Excellence.
           </motion.p>
 
-          {/* Explanation / Features (Minimal) */}
+          {/* Services Grid */}
           <motion.div 
             variants={itemVariants}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 max-w-3xl"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 max-w-3xl"
           >
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md">
+             {/* Service 1: Training */}
+            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
               <div className="mt-1">
-                <Cpu className="w-6 h-6 text-primary" />
+                <Brain className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg mb-1">Embedded Expertise</h3>
-                <p className="text-sm text-muted-foreground">Not just consultants. We join your trenches to build, deploy, and scale.</p>
+                <h3 className="font-display font-bold text-lg mb-1">Training</h3>
+                <p className="text-sm text-muted-foreground">Upskilling your team on the latest AI stacks and workflows.</p>
               </div>
             </div>
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md">
+
+            {/* Service 2: Centre of Excellence */}
+            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
               <div className="mt-1">
-                <Network className="w-6 h-6 text-secondary" />
+                <Target className="w-6 h-6 text-secondary" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg mb-1">Stack Agnostic</h3>
-                <p className="text-sm text-muted-foreground">Masters of n8n, Supabase, Replit, and OpenWebUI.</p>
+                <h3 className="font-display font-bold text-lg mb-1">Centre of Excellence</h3>
+                <p className="text-sm text-muted-foreground">Defining best practices and governance for sustainable growth.</p>
+              </div>
+            </div>
+
+            {/* Service 3: Enablement */}
+            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+              <div className="mt-1">
+                <Rocket className="w-6 h-6 text-accent" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-lg mb-1">Enablement</h3>
+                <p className="text-sm text-muted-foreground">Unblocking deployment and accelerating value delivery.</p>
+              </div>
+            </div>
+
+             {/* Service 4: Hackathons */}
+            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+              <div className="mt-1">
+                <Code className="w-6 h-6 text-foreground" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-lg mb-1">Hackathons</h3>
+                <p className="text-sm text-muted-foreground">Rapid prototyping events to solve real business problems.</p>
               </div>
             </div>
           </motion.div>
