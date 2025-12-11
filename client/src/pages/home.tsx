@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ChevronRight, Terminal, Brain, Rocket, Target, Code } from "lucide-react";
-import heroBg from "@assets/generated_images/abstract_dark_geometric_network_with_glowing_blue_lines.png";
+import { ChevronRight, Terminal, Brain, Rocket, Target, Code, Layers, Database, Workflow, Command } from "lucide-react";
+import heroBg from "@assets/generated_images/abstract_digital_ecosystem_combining_workflow_nodes,_data_grids,_and_code_textures.png";
 
 export default function Home() {
   const containerVariants = {
@@ -36,33 +36,50 @@ export default function Home() {
       </div>
 
       {/* Navigation / Logo */}
-      <nav className="relative z-10 p-6 md:p-12 flex justify-between items-center">
+      <nav className="relative z-10 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center border-b border-white/5 bg-background/20 backdrop-blur-sm">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
-          className="flex items-center gap-2"
+          className="flex items-center gap-3"
         >
-          <div className="w-8 h-8 bg-primary/20 border border-primary/50 rounded flex items-center justify-center">
-            <Terminal className="w-5 h-5 text-primary" />
+          <div className="relative w-10 h-10 flex items-center justify-center">
+            <div className="absolute inset-0 bg-primary/20 rotate-45 rounded-sm backdrop-blur-md border border-primary/30" />
+            <Terminal className="w-5 h-5 text-primary relative z-10" />
           </div>
-          <span className="font-display font-bold text-xl tracking-tight">
-            deployed.engineer
-          </span>
+          <div className="flex flex-col">
+            <span className="font-display font-bold text-xl tracking-tight leading-none">
+              deployed.engineer
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              Forward Deployed
+            </span>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground"
+        >
+          <a href="#" className="hover:text-primary transition-colors">Services</a>
+          <a href="#" className="hover:text-primary transition-colors">Stack</a>
+          <a href="mailto:hello@deployed.engineer" className="text-primary hover:text-primary/80 transition-colors">Contact</a>
         </motion.div>
       </nav>
 
       {/* Main Content */}
-      <main className="relative z-10 flex flex-col justify-center min-h-[80vh] px-6 md:px-12 max-w-7xl mx-auto">
+      <main className="relative z-10 flex flex-col justify-center min-h-[80vh] px-6 md:px-12 max-w-7xl mx-auto py-12">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl"
+          className="max-w-5xl"
         >
           {/* Status Pill */}
           <motion.div variants={itemVariants} className="mb-8">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono tracking-widest uppercase backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono tracking-widest uppercase backdrop-blur-sm shadow-[0_0_10px_-3px_var(--color-primary)]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -91,49 +108,75 @@ export default function Home() {
           {/* Services Grid */}
           <motion.div 
             variants={itemVariants}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 max-w-3xl"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
           >
              {/* Service 1: Training */}
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
-              <div className="mt-1">
-                <Brain className="w-6 h-6 text-primary" />
+            <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-primary/30 group">
+              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Brain className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <h3 className="font-display font-bold text-lg mb-1">Training</h3>
-                <p className="text-sm text-muted-foreground">Upskilling your team on the latest AI stacks and workflows.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Upskilling your team on the latest AI stacks and workflows.</p>
               </div>
             </div>
 
             {/* Service 2: Centre of Excellence */}
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
-              <div className="mt-1">
-                <Target className="w-6 h-6 text-secondary" />
+            <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-secondary/30 group">
+              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                <Target className="w-5 h-5 text-secondary" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg mb-1">Centre of Excellence</h3>
-                <p className="text-sm text-muted-foreground">Defining best practices and governance for sustainable growth.</p>
+                <h3 className="font-display font-bold text-lg mb-1">CoE</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Defining best practices and governance for sustainable growth.</p>
               </div>
             </div>
 
             {/* Service 3: Enablement */}
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
-              <div className="mt-1">
-                <Rocket className="w-6 h-6 text-accent" />
+            <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-accent/30 group">
+              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                <Rocket className="w-5 h-5 text-accent" />
               </div>
               <div>
                 <h3 className="font-display font-bold text-lg mb-1">Enablement</h3>
-                <p className="text-sm text-muted-foreground">Unblocking deployment and accelerating value delivery.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery.</p>
               </div>
             </div>
 
              {/* Service 4: Hackathons */}
-            <div className="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
-              <div className="mt-1">
-                <Code className="w-6 h-6 text-foreground" />
+            <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-white/30 group">
+              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                <Code className="w-5 h-5 text-foreground" />
               </div>
               <div>
                 <h3 className="font-display font-bold text-lg mb-1">Hackathons</h3>
-                <p className="text-sm text-muted-foreground">Rapid prototyping events to solve real business problems.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Rapid prototyping events to solve real business problems.</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Chosen Stack Section */}
+          <motion.div variants={itemVariants} className="mb-12">
+            <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6 font-mono">Chosen Stack</h3>
+            <div className="flex flex-wrap gap-4 md:gap-8 items-center opacity-80">
+              <div className="flex items-center gap-2 group">
+                <Workflow className="w-5 h-5 text-[#FF6D5A] group-hover:scale-110 transition-transform" />
+                <span className="font-display font-bold text-lg">n8n</span>
+              </div>
+              <div className="w-1 h-1 bg-white/20 rounded-full" />
+              <div className="flex items-center gap-2 group">
+                <Database className="w-5 h-5 text-[#3ECF8E] group-hover:scale-110 transition-transform" />
+                <span className="font-display font-bold text-lg">Supabase</span>
+              </div>
+              <div className="w-1 h-1 bg-white/20 rounded-full" />
+              <div className="flex items-center gap-2 group">
+                <Command className="w-5 h-5 text-[#F26207] group-hover:scale-110 transition-transform" />
+                <span className="font-display font-bold text-lg">Replit</span>
+              </div>
+              <div className="w-1 h-1 bg-white/20 rounded-full" />
+              <div className="flex items-center gap-2 group">
+                <Layers className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+                <span className="font-display font-bold text-lg">OpenWebUI</span>
               </div>
             </div>
           </motion.div>
