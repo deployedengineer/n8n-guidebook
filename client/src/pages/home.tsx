@@ -100,7 +100,7 @@ export default function Home() {
             variants={itemVariants}
             className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mb-12 leading-relaxed"
           >
-            In the AI age, deployment is the difference between promise and profit.
+            <b></b>In the AI age, deployment is the difference between promise and profit.</motion.p></b>
           </motion.p>
 
           {/* Services Grid */}
@@ -155,7 +155,7 @@ export default function Home() {
 
           {/* Chosen Stack Section */}
           <motion.div variants={itemVariants} className="mb-12">
-            <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6 font-mono">Our Stack of</h3>
+            <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6 font-mono">Our Stack of Choice</h3>
             <div className="flex flex-wrap gap-4 md:gap-8 items-center opacity-80">
               <div className="flex items-center gap-2 group">
                 <Workflow className="w-5 h-5 text-[#FF6D5A] group-hover:scale-110 transition-transform" />
