@@ -49,7 +49,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col">
             <span className="font-display font-bold text-xl tracking-tight leading-none">
-              deployed.engineer
+              Your Deployed Engineer
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             </span>
@@ -155,7 +155,7 @@ export default function Home() {
 
           {/* Chosen Stack Section */}
           <motion.div variants={itemVariants} className="mb-12">
-            <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6 font-mono">Chosen Stack</h3>
+            <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6 font-mono">Our Stack of</h3>
             <div className="flex flex-wrap gap-4 md:gap-8 items-center opacity-80">
               <div className="flex items-center gap-2 group">
                 <Workflow className="w-5 h-5 text-[#FF6D5A] group-hover:scale-110 transition-transform" />
