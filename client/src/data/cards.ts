@@ -15,7 +15,7 @@ export interface Card {
 export const cards: Card[] = [
   {
     id: "p1",
-    title: "Enforce MFA for admins",
+    title: "Enforce MFAzzz for admins",
     category: "Policies & Best Practice",
     themes: ["Security"],
     notes: `Require multi-factor authentication for all administrative accounts to prevent unauthorized access and reduce credential compromise risks.
