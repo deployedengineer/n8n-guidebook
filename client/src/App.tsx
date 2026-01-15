@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Router as WouterRouter, useHashLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,11 +9,13 @@ import N8nGuidebook from "@/pages/n8n-guidebook";
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/n8n-guidebook" component={N8nGuidebook} />
-      <Route component={NotFound} />
-    </Switch>
+    <WouterRouter hook={useHashLocation}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/n8n-guidebook" component={N8nGuidebook} />
+        <Route component={NotFound} />
+      </Switch>
+    </WouterRouter>
   );
 }
 
