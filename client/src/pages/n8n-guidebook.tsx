@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal } from "lucide-react";
-import { Link, useLocation, useSearch } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useHashSearch } from "@/hooks/use-hash-search";
 import { useState, useMemo, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -12,7 +13,7 @@ const toSlug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 
 export default function N8nGuidebook() {
   const [location, setLocation] = useLocation();
-  const search = useSearch();
+  const search = useHashSearch();
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
