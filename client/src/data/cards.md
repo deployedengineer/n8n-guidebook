@@ -7,18 +7,12 @@ themes:
   - Cost Control
 level: Basic
 notes: |
-  Have your core IT/SRE team provision and manage company-wide credentials rather than allowing individual users to bring their own. Share credentials into specific projects where only authorized users can access them.
+  Have your core IT/SRE team provision and manage company-wide credentials rather than allowing individual users to bring their own. This ensures that spend caps can be set per-key and each key is scoped precisely for it's intended use. The core IT team can then share credentials into specific projects where only authorized users can access them.
 
   **Key Benefits:**
-  - Prevents accidental credential exposure in workflows
   - Enables cost controls at the service provider level (daily/weekly/monthly caps)
-  - Allows tiered access: lower-cap dev keys for all users, restricted prod keys for reviewed workflows only
   - Centralizes credential rotation and audit trails
 
-  **Implementation Strategy:**
-  - Create separate credential sets for dev, staging, and production environments
-  - Set API usage caps at the service level (LLM providers, cloud services)
-  - Restrict production credentials to the production n8n instance only
 links:
   - text: n8n RBAC and Project-Based Access Control
     url: https://docs.n8n.io/user-management/rbac/
@@ -27,18 +21,13 @@ links:
 
 ---
 id: p2
-title: Credential Rotation Schedule
+title: Credential Rotation
 category: Policies & Best Practice
 themes:
   - Security
 level: Intermediate
 notes: |
   Establish a documented credential rotation policy aligned with IT Ops standards. Rotation frequency should reflect the sensitivity of data and cost impact of the service.
-
-  **Rotation Tiers:**
-  - **High sensitivity** (payment processors, HR systems): every 30 days
-  - **Medium sensitivity** (API keys, third-party services): every 90 days
-  - **Low sensitivity** (public integrations): every 180 days
 
   **Process:**
   - Set calendar reminders for rotation dates
