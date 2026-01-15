@@ -1,62 +1,57 @@
-import { motion } from "framer-motion";
-import { ChevronRight, Terminal, Workflow, BookOpen, Share2, Shield, Zap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter } from "lucide-react";
 import { Link } from "wouter";
-// Placeholder for the image being generated - I'll import it in the next step or use a generic one if generation fails, 
-// but for now I will assume it will be available at this path after generation.
-// Actually, since I can't know the filename beforehand easily without the tool output, 
-// I will use the Home hero bg temporarily and then update it, or better, 
-// I will use a solid color/gradient fallback until I get the image path.
-// Wait, I can't easily update it in the same turn if I don't know the path.
-// I'll use the existing home hero background for now and update it in the next turn if needed, 
-// or simpler: I'll use a CSS gradient for the hero if the image isn't ready.
-// Let's use the existing background from Home for consistency for now.
+import { useState, useMemo } from "react";
+import ReactMarkdown from "react-markdown";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { cards, CATEGORIES, THEMES, Card } from "@/data/cards";
 import heroBg from "@assets/generated_images/abstract_n8n_workflow_nodes_connecting_in_a_dark_digital_void.png";
 
 export default function N8nGuidebook() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
+  const filteredCards = useMemo(() => {
+    return cards.filter(card => {
+      const matchesSearch = card.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          card.notes.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesFilter = activeFilter === "all" || card.themes.includes(activeFilter) || card.category === activeFilter;
+      return matchesSearch && matchesFilter;
+    });
+  }, [searchQuery, activeFilter]);
+
+  // Helper to get cards for a specific cell (category + theme)
+  const getCardsForCell = (category: string, theme: string) => {
+    return filteredCards.filter(card => 
+      card.category === category && card.themes.includes(theme)
+    );
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-[#0B111E] text-[#E0E0E0] overflow-hidden font-sans selection:bg-[#00E6FF] selection:text-[#0B111E]">
       {/* Background with Overlay */}
-      <div className="fixed inset-0 z-0">
+      <div className="fixed inset-0 z-0 pointer-events-none">
          <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="absolute inset-0 bg-cover bg-center opacity-10"
           style={{ backgroundImage: `url(${heroBg})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B111E] via-[#0B111E]/95 to-[#0B111E]" />
       </div>
 
       {/* Navigation */}
-      <nav className="relative z-10 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center border-b border-white/5 bg-background/20 backdrop-blur-sm">
+      <nav className="relative z-10 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center border-b border-white/5 bg-[#0B111E]/80 backdrop-blur-sm">
         <Link href="/">
           <a className="flex items-center gap-3 group cursor-pointer">
             <div className="relative w-10 h-10 flex items-center justify-center">
-              <div className="absolute inset-0 bg-primary/20 rotate-45 rounded-sm backdrop-blur-md border border-primary/30 group-hover:border-primary/50 transition-colors" />
-              <Terminal className="w-5 h-5 text-primary relative z-10" />
+              <div className="absolute inset-0 bg-[#00E6FF]/10 rotate-45 rounded-sm backdrop-blur-md border border-[#00E6FF]/30 group-hover:border-[#00E6FF]/50 transition-colors" />
+              <Terminal className="w-5 h-5 text-[#00E6FF] relative z-10" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-xl tracking-tight leading-none group-hover:text-primary transition-colors">
+              <span className="font-display font-bold text-xl tracking-tight leading-none text-white group-hover:text-[#00E6FF] transition-colors">
                 deployed.engineer
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#00E6FF]/70">
                 Guidebook Edition
               </span>
             </div>
@@ -65,138 +60,169 @@ export default function N8nGuidebook() {
 
         <div className="flex items-center gap-4">
              <Link href="/">
-                <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Back to Home</a>
+                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">Back to Home</a>
              </Link>
         </div>
       </nav>
 
       {/* Header */}
-      <header className="relative z-10 pt-20 pb-16 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/5">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl"
-        >
-          <motion.div variants={itemVariants} className="flex items-center gap-2 mb-6 text-[#FF6D5A]">
-            <Workflow className="w-6 h-6" />
-            <span className="font-mono text-sm uppercase tracking-widest font-bold">The n8n Protocol</span>
-          </motion.div>
-          
-          <motion.h1 variants={itemVariants} className="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            The Missing Manual for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6D5A] to-[#FF9D8F]">Enterprise Automation</span>
+      <header className="relative z-10 pt-16 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="max-w-4xl">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="font-display text-4xl md:text-5xl font-bold mb-4 leading-tight text-white"
+          >
+            Engineering Resource <span className="text-[#00E6FF]">Cards</span>
           </motion.h1>
-
-          <motion.p variants={itemVariants} className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Scalable patterns, error handling strategies, and architectural blueprints for 
-            mission-critical n8n deployments.
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
+          >
+            Browse scalable patterns and architectural blueprints for mission-critical deployments.
           </motion.p>
-        </motion.div>
+
+          {/* Controls */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between bg-white/5 p-4 rounded-xl border border-white/10"
+          >
+            <div className="flex items-center gap-2 bg-black/30 rounded-lg px-3 py-2 border border-white/10 w-full md:w-auto min-w-[300px]">
+                <Search className="w-4 h-4 text-gray-500" />
+                <input 
+                    type="text" 
+                    placeholder="Search cards..." 
+                    className="bg-transparent border-none outline-none text-sm w-full placeholder:text-gray-600 text-white"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+                <button 
+                    onClick={() => setActiveFilter('all')}
+                    className={`px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all border ${activeFilter === 'all' ? 'bg-[#00E6FF]/20 border-[#00E6FF] text-[#00E6FF]' : 'bg-transparent border-white/20 text-gray-400 hover:border-white/40'}`}
+                >
+                    All
+                </button>
+                {THEMES.map(theme => (
+                     <button 
+                     key={theme}
+                     onClick={() => setActiveFilter(theme)}
+                     className={`px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all border ${activeFilter === theme ? 'bg-[#00E6FF]/20 border-[#00E6FF] text-[#00E6FF]' : 'bg-transparent border-white/20 text-gray-400 hover:border-white/40'}`}
+                 >
+                     {theme}
+                 </button>
+                ))}
+            </div>
+          </motion.div>
+        </div>
       </header>
 
-      {/* Content Grid */}
-      <main className="relative z-10 px-6 md:px-12 py-16 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Guide Card 1 */}
-            <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="group p-8 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF6D5A]/30 transition-all hover:bg-white/[0.07]"
-            >
-                <div className="w-12 h-12 rounded-lg bg-[#FF6D5A]/10 flex items-center justify-center mb-6 group-hover:bg-[#FF6D5A]/20 transition-colors">
-                    <Shield className="w-6 h-6 text-[#FF6D5A]" />
-                </div>
-                <h3 className="font-display font-bold text-xl mb-3">Bulletproof Error Handling</h3>
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                    Moving beyond "Stop on Error". Implementing global error workflows, retry strategies, and dead-letter queues in n8n.
-                </p>
-                <div className="flex items-center text-sm font-medium text-[#FF6D5A]">
-                    <span className="mr-2">Read Chapter</span>
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-            </motion.div>
+      {/* Matrix Grid */}
+      <main className="relative z-10 px-6 md:px-12 pb-20 max-w-[1600px] mx-auto overflow-x-auto">
+        <div className="min-w-[1000px]">
+            {/* Table Header */}
+            <div className="grid grid-cols-[250px_1fr_1fr_1fr] gap-4 mb-4">
+                <div className="p-4"></div> {/* Empty corner */}
+                {THEMES.map(theme => (
+                    <div key={theme} className="p-4 border-t-2 border-[#00E6FF] bg-[#00E6FF]/5 rounded-t-lg">
+                        <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#00E6FF]">{theme}</h3>
+                    </div>
+                ))}
+            </div>
 
-            {/* Guide Card 2 */}
-            <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="group p-8 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF6D5A]/30 transition-all hover:bg-white/[0.07]"
-            >
-                <div className="w-12 h-12 rounded-lg bg-[#FF6D5A]/10 flex items-center justify-center mb-6 group-hover:bg-[#FF6D5A]/20 transition-colors">
-                    <Zap className="w-6 h-6 text-[#FF6D5A]" />
-                </div>
-                <h3 className="font-display font-bold text-xl mb-3">High-Volume Patterns</h3>
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                    Optimizing for throughput. SplitInBatches vs Code nodes, memory management, and execution modes explained.
-                </p>
-                <div className="flex items-center text-sm font-medium text-[#FF6D5A]">
-                    <span className="mr-2">Read Chapter</span>
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-            </motion.div>
+            {/* Table Rows */}
+            {CATEGORIES.map(category => (
+                <div key={category} className="grid grid-cols-[250px_1fr_1fr_1fr] gap-4 mb-4 border-b border-white/5 pb-4 last:border-0">
+                    {/* Row Header */}
+                    <div className="p-4 flex items-center">
+                        <h3 className="font-display font-bold text-lg text-white">{category}</h3>
+                    </div>
 
-            {/* Guide Card 3 */}
-            <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="group p-8 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF6D5A]/30 transition-all hover:bg-white/[0.07]"
-            >
-                <div className="w-12 h-12 rounded-lg bg-[#FF6D5A]/10 flex items-center justify-center mb-6 group-hover:bg-[#FF6D5A]/20 transition-colors">
-                    <Share2 className="w-6 h-6 text-[#FF6D5A]" />
+                    {/* Cells */}
+                    {THEMES.map(theme => {
+                        const cellCards = getCardsForCell(category, theme);
+                        return (
+                            <div key={`${category}-${theme}`} className="p-4 bg-white/5 rounded-lg border border-white/5 min-h-[150px] flex flex-col gap-3">
+                                {cellCards.map(card => (
+                                    <motion.button
+                                        key={card.id}
+                                        whileHover={{ y: -2, scale: 1.02 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        onClick={() => setSelectedCard(card)}
+                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded hover:border-[#00E6FF] hover:shadow-[0_4px_12px_rgba(0,230,255,0.1)] transition-all group"
+                                    >
+                                        <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug">{card.title}</h4>
+                                    </motion.button>
+                                ))}
+                                {cellCards.length === 0 && (
+                                    <div className="h-full flex items-center justify-center opacity-20">
+                                        <span className="text-2xl text-white/20">•</span>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
                 </div>
-                <h3 className="font-display font-bold text-xl mb-3">Modular Architecture</h3>
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                    Building reusable sub-workflows. Strategies for keeping your main workflows clean and maintainable.
-                </p>
-                <div className="flex items-center text-sm font-medium text-[#FF6D5A]">
-                    <span className="mr-2">Read Chapter</span>
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-            </motion.div>
+            ))}
         </div>
-
-        {/* Newsletter / CTA */}
-        <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-20 p-8 md:p-12 rounded-2xl bg-gradient-to-r from-white/5 to-transparent border border-white/10 relative overflow-hidden"
-        >
-             <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
-                <BookOpen className="w-64 h-64 text-white transform rotate-12" />
-            </div>
-
-            <div className="relative z-10 max-w-2xl">
-                <h2 className="font-display font-bold text-2xl md:text-3xl mb-4">Master the Stack</h2>
-                <p className="text-muted-foreground mb-8 text-lg">
-                    This guidebook is constantly evolving. Subscribe to get notified when new patterns and blueprints are released.
-                </p>
-                
-                <form className="flex flex-col sm:flex-row gap-4" onSubmit={(e) => e.preventDefault()}>
-                    <input 
-                        type="email" 
-                        placeholder="engineer@company.com" 
-                        className="bg-black/40 border border-white/10 rounded px-4 py-3 min-w-[300px] text-white focus:outline-none focus:border-[#FF6D5A] transition-colors"
-                    />
-                    <button className="bg-[#FF6D5A] text-white font-bold px-6 py-3 rounded hover:bg-[#FF6D5A]/90 transition-colors">
-                        Get Updates
-                    </button>
-                </form>
-            </div>
-        </motion.div>
       </main>
 
-       {/* Footer */}
-       <footer className="border-t border-white/5 py-12 px-6 md:px-12 text-center text-muted-foreground text-sm">
-            <p>&copy; {new Date().getFullYear()} Deployed.engineer. All rights reserved.</p>
-       </footer>
+      {/* Card Details Modal */}
+      <Dialog open={!!selectedCard} onOpenChange={(open) => !open && setSelectedCard(null)}>
+        <DialogContent className="max-w-2xl bg-[#1A1A1A] border border-white/10 text-gray-200 p-0 overflow-hidden">
+            {selectedCard && (
+                <>
+                    <DialogHeader className="p-6 bg-gradient-to-r from-[#00E6FF]/10 to-transparent border-b border-white/10">
+                        <DialogTitle className="font-display text-2xl font-bold text-white mb-2">{selectedCard.title}</DialogTitle>
+                        <DialogDescription className="flex gap-2 flex-wrap">
+                            <span className="bg-[#00E6FF]/20 text-[#00E6FF] text-xs px-2 py-1 rounded font-mono uppercase tracking-wide">
+                                {selectedCard.category}
+                            </span>
+                            {selectedCard.themes.map(theme => (
+                                <span key={theme} className="bg-white/10 text-gray-300 text-xs px-2 py-1 rounded font-mono uppercase tracking-wide">
+                                    {theme}
+                                </span>
+                            ))}
+                        </DialogDescription>
+                    </DialogHeader>
+                    
+                    <div className="p-6 max-h-[70vh] overflow-y-auto">
+                        <div className="prose prose-invert prose-sm max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-[#00E6FF] prose-code:text-[#00E6FF] prose-code:bg-[#00E6FF]/10 prose-code:px-1 prose-code:rounded">
+                            <ReactMarkdown>{selectedCard.notes}</ReactMarkdown>
+                        </div>
+
+                        {selectedCard.links && selectedCard.links.length > 0 && (
+                            <div className="mt-8 pt-6 border-t border-white/10">
+                                <h3 className="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4 flex items-center gap-2">
+                                    <ExternalLink className="w-4 h-4" /> Resources
+                                </h3>
+                                <div className="grid gap-3">
+                                    {selectedCard.links.map((link, i) => (
+                                        <a 
+                                            key={i} 
+                                            href={link.url} 
+                                            target="_blank" 
+                                            rel="noreferrer"
+                                            className="flex items-center justify-between p-3 bg-white/5 border border-white/5 rounded hover:bg-white/10 hover:border-[#00E6FF]/30 transition-all group"
+                                        >
+                                            <span className="text-sm font-medium text-gray-300 group-hover:text-white">{link.text}</span>
+                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-[#00E6FF] transition-colors" />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </>
+            )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
