@@ -80,10 +80,10 @@ export default function N8nGuidebook() {
             </div>
             <div className="flex flex-col">
               <span className="font-display font-bold text-xl tracking-tight leading-none text-white group-hover:text-[#00E6FF] transition-colors">
-                deployed.engineer
+                Forward.Deployed.Engineer
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#00E6FF]/70">
-                Guidebook Edition
+                [RESOURCES]
               </span>
             </div>
           </a>
@@ -91,7 +91,7 @@ export default function N8nGuidebook() {
 
         <div className="flex items-center gap-4">
              <Link href="/">
-                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">Back to Home</a>
+                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">Back Home</a>
              </Link>
         </div>
       </nav>
@@ -104,7 +104,7 @@ export default function N8nGuidebook() {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-4xl md:text-5xl font-bold mb-4 leading-tight text-white"
           >
-            Engineering Resource <span className="text-[#00E6FF]">Cards</span>
+            n8n Enablement <span className="text-[#00E6FF]">Guidebook</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -158,28 +158,29 @@ export default function N8nGuidebook() {
       <main className="relative z-10 px-6 md:px-12 pb-20 max-w-[1600px] mx-auto overflow-x-auto">
         <div className="min-w-[1000px]">
             {/* Table Header */}
-            <div className="grid grid-cols-[250px_1fr_1fr_1fr] gap-4 mb-4">
+            <div className="grid grid-cols-[100px_1fr_1fr_1fr] gap-4 mb-4">
                 <div className="p-4"></div> {/* Empty corner */}
-                {THEMES.map(theme => (
-                    <div key={theme} className="p-4 border-t-2 border-[#00E6FF] bg-[#00E6FF]/5 rounded-t-lg">
-                        <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#00E6FF]">{theme}</h3>
+                {CATEGORIES.map(category => (
+                    <div key={category} className="p-4 border-t-2 border-[#00E6FF] bg-[#00E6FF]/5 rounded-t-lg">
+                        <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#00E6FF]">{category}</h3>
                     </div>
                 ))}
             </div>
 
             {/* Table Rows */}
-            {CATEGORIES.map(category => (
-                <div key={category} className="grid grid-cols-[250px_1fr_1fr_1fr] gap-4 mb-4 border-b border-white/5 pb-4 last:border-0">
+            {THEMES.map(theme => (
+                <div key={theme} className="grid grid-cols-[100px_1fr_1fr_1fr] gap-4 mb-4 border-b border-white/5 pb-4 last:border-0">
                     {/* Row Header */}
-                    <div className="p-4 flex items-center">
-                        <h3 className="font-display font-bold text-lg text-white">{category}</h3>
+                    <div className="p-4 flex items-center justify-center relative">
+                        <div className="absolute inset-y-0 left-0 w-1 bg-[#00E6FF] rounded-r-full opacity-50"></div>
+                        <h3 className="font-display font-bold text-lg text-white transform -rotate-90 whitespace-nowrap tracking-wider">{theme}</h3>
                     </div>
 
                     {/* Cells */}
-                    {THEMES.map(theme => {
+                    {CATEGORIES.map(category => {
                         const cellCards = getCardsForCell(category, theme);
                         return (
-                            <div key={`${category}-${theme}`} className="p-4 bg-white/5 rounded-lg border border-white/5 min-h-[150px] flex flex-col gap-3">
+                            <div key={`${theme}-${category}`} className="p-4 bg-white/5 rounded-lg border border-white/5 min-h-[150px] flex flex-col gap-3">
                                 {cellCards.map(card => (
                                     <motion.button
                                         key={card.id}
