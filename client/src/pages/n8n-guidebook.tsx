@@ -1,16 +1,43 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, ChevronRight, X, ExternalLink, Search, Filter } from "lucide-react";
-import { Link } from "wouter";
-import { useState, useMemo } from "react";
+import { Link, useLocation, useSearch } from "wouter";
+import { useState, useMemo, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cards, CATEGORIES, THEMES, Card } from "@/data/cards";
 import heroBg from "@assets/generated_images/abstract_n8n_workflow_nodes_connecting_in_a_dark_digital_void.png";
 
 export default function N8nGuidebook() {
+  const [location, setLocation] = useLocation();
+  const search = useSearch();
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
+
+  // Sync URL with selected card
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const cardId = params.get("card");
+    
+    if (cardId) {
+      const card = cards.find(c => c.id === cardId);
+      if (card) setSelectedCard(card);
+    } else {
+      setSelectedCard(null);
+    }
+  }, [search]);
+
+  const handleCardSelect = (card: Card) => {
+    const params = new URLSearchParams(search);
+    params.set("card", card.id);
+    setLocation(`${location}?${params.toString()}`);
+  };
+
+  const handleCloseModal = () => {
+    const params = new URLSearchParams(search);
+    params.delete("card");
+    setLocation(`${location}?${params.toString()}`);
+  };
 
   const filteredCards = useMemo(() => {
     return cards.filter(card => {
@@ -154,7 +181,7 @@ export default function N8nGuidebook() {
                                         key={card.id}
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
-                                        onClick={() => setSelectedCard(card)}
+                                        onClick={() => handleCardSelect(card)}
                                         className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded hover:border-[#00E6FF] hover:shadow-[0_4px_12px_rgba(0,230,255,0.1)] transition-all group"
                                     >
                                         <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug">{card.title}</h4>
@@ -174,7 +201,7 @@ export default function N8nGuidebook() {
       </main>
 
       {/* Card Details Modal */}
-      <Dialog open={!!selectedCard} onOpenChange={(open) => !open && setSelectedCard(null)}>
+      <Dialog open={!!selectedCard} onOpenChange={(open) => !open && handleCloseModal()}>
         <DialogContent className="max-w-2xl bg-[#1A1A1A] border border-white/10 text-gray-200 p-0 overflow-hidden">
             {selectedCard && (
                 <>

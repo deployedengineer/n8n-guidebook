@@ -51,7 +51,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col">
             <span className="font-display font-bold text-xl tracking-tight leading-none">
-              Your Deployed Engineer
+              Forward Deployed Engineer
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             </span>
@@ -64,11 +64,11 @@ export default function Home() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground"
         >
-          <a href="#" className="hover:text-primary transition-colors">Services</a>
+          {/* <a href="#" className="hover:text-primary transition-colors">Services</a> */}
           <Link href="/n8n-guidebook">
              <a className="hover:text-primary transition-colors">Guidebook</a>
           </Link>
-          <a href="#" className="hover:text-primary transition-colors">Stack</a>
+          {/* <a href="#" className="hover:text-primary transition-colors">Stack</a> */}
           <a href="mailto:hello@deployed.engineer" className="text-primary hover:text-primary/80 transition-colors">Contact</a>
         </motion.div>
       </nav>

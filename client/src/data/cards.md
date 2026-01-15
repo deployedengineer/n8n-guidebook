@@ -1,6 +1,6 @@
 ---
 id: p1
-title: Enforce MFAzzz for admins
+title: Enforced MFA for admins
 category: Policies & Best Practice
 themes:
   - Security
@@ -8,7 +8,7 @@ notes: |
   Require multi-factor authentication for all administrative accounts to prevent unauthorized access and reduce credential compromise risks.
 
   **Key Points:**
-  - Reduces brute force attack success rate by 99.9%
+  - Reduces brute force attack success rate by 99.1%
   - Essential for privileged account management
   - Compliance requirement for most standards
 links:
