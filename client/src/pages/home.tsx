@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { ChevronRight, Terminal, Brain, Rocket, Target, Code, Layers, Database, Workflow, Command } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_digital_ecosystem_combining_workflow_nodes,_data_grids,_and_code_textures.png";
 
+import { Link } from "wouter";
+
 export default function Home() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -63,6 +65,9 @@ export default function Home() {
           className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground"
         >
           <a href="#" className="hover:text-primary transition-colors">Services</a>
+          <Link href="/n8n-guidebook">
+             <a className="hover:text-primary transition-colors">Guidebook</a>
+          </Link>
           <a href="#" className="hover:text-primary transition-colors">Stack</a>
           <a href="mailto:hello@deployed.engineer" className="text-primary hover:text-primary/80 transition-colors">Contact</a>
         </motion.div>
