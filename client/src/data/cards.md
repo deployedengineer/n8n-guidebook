@@ -203,9 +203,11 @@ themes:
 - Reliability
 level: Intermediate
 notes: |
-Deploy n8n behind a reverse proxy (Nginx, Traefik, Caddy, HAProxy) to handle TLS termination, rate limiting, and traffic filtering. The proxy is the first line of defense against DDoS, brute force, and malformed requests.
+Deploy n8n behind a reverse proxy (Nginx, Traefik, Caddy, HAProxy) to handle TLS termination, rate limiting, and traffic filtering. 
 
-**Key Proxy Functions:**
+The proxy is the first line of defense against DDoS, brute force, and malformed requests.
+
+# Key Proxy Functions:
 - **TLS Termination:** Handle HTTPS/SSL certificates; forward HTTP to n8n internally
 - **Rate Limiting:** Limit requests per IP or per user to prevent brute force and DDoS
 - **Request Filtering:** Block suspicious requests (SQL injection patterns, malformed headers)
