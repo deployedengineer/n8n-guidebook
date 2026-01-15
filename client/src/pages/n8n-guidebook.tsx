@@ -238,7 +238,7 @@ export default function N8nGuidebook() {
                                 {selectedCard.category}
                             </span>
                             {selectedCard.themes.map(theme => (
-                                <span key={theme} className="bg-white/10 text-gray-300 text-xs px-2 py-1 rounded font-mono uppercase tracking-wide">
+                                <span key={theme} className="bg-fuchsia-500/20 text-fuchsia-400 border border-fuchsia-500/30 text-xs px-2 py-1 rounded font-mono uppercase tracking-wide">
                                     {theme}
                                 </span>
                             ))}
