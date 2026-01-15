@@ -62,6 +62,13 @@ function parseBlock(block: string): Card | null {
       if (key === 'id') card.id = value;
       if (key === 'title') card.title = value;
       if (key === 'category') card.category = value;
+      if (key === 'level') {
+        // Basic validation for the level field
+        const normalizedLevel = value.trim();
+        if (['Basic', 'Intermediate', 'Advanced'].includes(normalizedLevel)) {
+          card.level = normalizedLevel as 'Basic' | 'Intermediate' | 'Advanced';
+        }
+      }
     } 
     // Handle List Items
     else if (trimmed.startsWith('-')) {
@@ -72,17 +79,6 @@ function parseBlock(block: string): Card | null {
       }
       
       if (currentField === 'links') {
-        // Parse link object: "- text: Foo\n    url: Bar" or "- text: Foo" then next line "url: Bar"
-        // The simple parser in the prompt handled mixed lines.
-        // Let's assume the format in cards.md is consistent:
-        // - text: ...
-        //   url: ...
-        
-        // This parser is getting complex. Let's look at the file structure again.
-        // links:
-        //   - text: Azure AD MFA Setup Guide
-        //     url: ...
-        
         if (line.includes('- text:')) {
            const text = line.split('text:')[1].trim();
            // Look ahead for url

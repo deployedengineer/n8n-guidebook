@@ -1,14 +1,15 @@
 ---
 id: p1
-title: Enforced MFA for admins
+title: Enforce MFA for admins
 category: Policies & Best Practice
+level: Basic
 themes:
   - Security
 notes: |
   Require multi-factor authentication for all administrative accounts to prevent unauthorized access and reduce credential compromise risks.
 
   **Key Points:**
-  - Reduces brute force attack success rate by 99.1%
+  - Reduces brute force attack success rate by 99.9%
   - Essential for privileged account management
   - Compliance requirement for most standards
 links:
@@ -20,6 +21,7 @@ links:
 id: te1
 title: WAF Rate Limiting Configuration
 category: Technical Enforcement
+level: Intermediate
 themes:
   - Security
   - Reliability
@@ -37,6 +39,7 @@ links:
 id: ue1
 title: Password Manager Adoption
 category: User Education
+level: Basic
 themes:
   - Security
 notes: |
@@ -52,6 +55,7 @@ links:
 id: p2
 title: Infrastructure as Code Policy
 category: Policies & Best Practice
+level: Advanced
 themes:
   - Cost Control
   - Reliability
@@ -64,6 +68,7 @@ links:
 id: te2
 title: Auto-scaling Policy Tuning
 category: Technical Enforcement
+level: Advanced
 themes:
   - Reliability
   - Cost Control
@@ -80,6 +85,7 @@ links:
 id: ue2
 title: Cloud Security Fundamentals
 category: User Education
+level: Basic
 themes:
   - Security
   - Reliability
@@ -92,6 +98,7 @@ links:
 id: p3
 title: Zero Trust Architecture
 category: Policies & Best Practice
+level: Advanced
 themes:
   - Security
 notes: |
@@ -103,6 +110,7 @@ links:
 id: te3
 title: Certificate Pinning Implementation
 category: Technical Enforcement
+level: Intermediate
 themes:
   - Security
 notes: |
@@ -114,6 +122,7 @@ links:
 id: ue3
 title: Incident Response Simulation
 category: User Education
+level: Intermediate
 themes:
   - Security
   - Reliability

@@ -8,6 +8,7 @@ export interface Card {
   title: string;
   category: string;
   themes: string[];
+  level?: 'Basic' | 'Intermediate' | 'Advanced';
   notes: string;
   links?: CardLink[];
 }

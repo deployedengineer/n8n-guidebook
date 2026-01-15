@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, ChevronRight, X, ExternalLink, Search, Filter } from "lucide-react";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useState, useMemo, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
@@ -186,9 +186,20 @@ export default function N8nGuidebook() {
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => handleCardSelect(card)}
-                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded hover:border-[#00E6FF] hover:shadow-[0_4px_12px_rgba(0,230,255,0.1)] transition-all group"
+                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded hover:border-[#00E6FF] hover:shadow-[0_4px_12px_rgba(0,230,255,0.1)] transition-all group relative"
                                     >
-                                        <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug">{card.title}</h4>
+                                        <div className="flex justify-between items-start mb-2">
+                                            <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug flex-1 pr-2">{card.title}</h4>
+                                            {card.level && (
+                                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono uppercase tracking-wider ${
+                                                    card.level === 'Basic' ? 'bg-green-500/20 text-green-400' :
+                                                    card.level === 'Intermediate' ? 'bg-yellow-500/20 text-yellow-400' :
+                                                    'bg-red-500/20 text-red-400'
+                                                }`}>
+                                                    {card.level.substring(0, 3)}
+                                                </span>
+                                            )}
+                                        </div>
                                     </motion.button>
                                 ))}
                                 {cellCards.length === 0 && (
@@ -210,7 +221,18 @@ export default function N8nGuidebook() {
             {selectedCard && (
                 <>
                     <DialogHeader className="p-6 bg-gradient-to-r from-[#00E6FF]/10 to-transparent border-b border-white/10">
-                        <DialogTitle className="font-display text-2xl font-bold text-white mb-2">{selectedCard.title}</DialogTitle>
+                        <DialogTitle className="font-display text-2xl font-bold text-white mb-2 flex items-center justify-between">
+                            {selectedCard.title}
+                            {selectedCard.level && (
+                                <span className={`text-xs px-2 py-1 rounded font-mono uppercase tracking-wider ml-4 ${
+                                    selectedCard.level === 'Basic' ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
+                                    selectedCard.level === 'Intermediate' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' :
+                                    'bg-red-500/20 text-red-400 border border-red-500/30'
+                                }`}>
+                                    {selectedCard.level}
+                                </span>
+                            )}
+                        </DialogTitle>
                         <DialogDescription className="flex gap-2 flex-wrap">
                             <span className="bg-[#00E6FF]/20 text-[#00E6FF] text-xs px-2 py-1 rounded font-mono uppercase tracking-wide">
                                 {selectedCard.category}
