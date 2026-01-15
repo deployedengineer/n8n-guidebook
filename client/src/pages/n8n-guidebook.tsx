@@ -91,8 +91,9 @@ export default function N8nGuidebook() {
 
         <div className="flex items-center gap-4">
              <Link href="/">
-                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">Back Home</a>
+                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">🢨 Back Home</a>
              </Link>
+            <a href="mailto:hello@deployed.engineer" className="text-primary hover:text-primary/80 transition-colors">Contact</a>
         </div>
       </nav>
 
@@ -112,7 +113,7 @@ export default function N8nGuidebook() {
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
           >
-            Browse scalable patterns and architectural blueprints for mission-critical deployments.
+            Practical guidance for enabling n8n across your company at scale.
           </motion.p>
 
           {/* Controls */}
@@ -168,12 +169,27 @@ export default function N8nGuidebook() {
             </div>
 
             {/* Table Rows */}
-            {THEMES.map(theme => (
+            {THEMES.map(theme => {
+                const themeColor = {
+                    'Security': '#00E6FF',
+                    'Reliability': '#D946EF',
+                    'Cost Control': '#10B981'
+                }[theme] || '#00E6FF';
+                
+                return (
                 <div key={theme} className="grid grid-cols-[100px_1fr_1fr_1fr] gap-4 mb-4 border-b border-white/5 pb-4 last:border-0">
                     {/* Row Header */}
                     <div className="p-4 flex items-center justify-center relative">
-                        <div className="absolute inset-y-0 left-0 w-1 bg-[#00E6FF] rounded-r-full opacity-50"></div>
-                        <h3 className="font-display font-bold text-lg text-white transform -rotate-90 whitespace-nowrap tracking-wider">{theme}</h3>
+                        <div 
+                            className="absolute inset-y-0 left-0 w-1 rounded-r-full opacity-50"
+                            style={{ backgroundColor: themeColor }}
+                        ></div>
+                        <h3 
+                            className="font-display font-bold text-lg transform -rotate-90 whitespace-nowrap tracking-wider"
+                            style={{ color: themeColor }}
+                        >
+                            {theme}
+                        </h3>
                     </div>
 
                     {/* Cells */}
@@ -187,7 +203,16 @@ export default function N8nGuidebook() {
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => handleCardSelect(card)}
-                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded hover:border-[#00E6FF] hover:shadow-[0_4px_12px_rgba(0,230,255,0.1)] transition-all group relative"
+                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded transition-all group relative"
+                                        style={{ borderColor: 'rgba(255,255,255,0.1)' }}
+                                        onMouseEnter={(e) => {
+                                            e.currentTarget.style.borderColor = themeColor;
+                                            e.currentTarget.style.boxShadow = `0 4px 12px ${themeColor}1A`; // 10% opacity hex
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+                                            e.currentTarget.style.boxShadow = 'none';
+                                        }}
                                     >
                                         <div className="flex justify-between items-start mb-2">
                                             <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug flex-1 pr-2">{card.title}</h4>
@@ -203,7 +228,7 @@ export default function N8nGuidebook() {
                         );
                     })}
                 </div>
-            ))}
+            )})}
         </div>
       </main>
 
