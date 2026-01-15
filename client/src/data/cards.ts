@@ -1,6 +1,6 @@
 import { parseCards } from "../lib/card-parser";
 import { Card, CardLink } from "../lib/types";
-import rawCardsMarkdown from "@shared/cards.md?raw";
+import rawCardsMarkdown from "./cards.md?raw";
 
 export type { Card, CardLink };
 

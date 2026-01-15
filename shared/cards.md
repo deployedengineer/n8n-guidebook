@@ -33,4 +33,13 @@ notes: |
 links:
   - text: CloudFront Rate-Based Rules
     url: https://docs.aws.amazon.com/waf/latest/developerguide/rate-based-rule-managing.html
-    ---
+---
+    id: ue1 title: Password Manager Adoption category: User Education themes:
+
+        Security notes: | Train employees on using enterprise password managers to generate and securely store complex credentials.
+
+    Benefits include reduced password reuse, improved compliance, and faster incident response during credential breaches. links:
+
+        text: 1Password Enterprise Guide url: https://support.1password.com/enterprise/
+        text: Bitwarden Deployment Docs url: https://bitwarden.com/help/article/deploy/
+---
