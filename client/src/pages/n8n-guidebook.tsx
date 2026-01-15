@@ -161,19 +161,27 @@ export default function N8nGuidebook() {
             {/* Table Header */}
             <div className="grid grid-cols-[100px_1fr_1fr_1fr] gap-4 mb-4">
                 <div className="p-4"></div> {/* Empty corner */}
-                {CATEGORIES.map(category => (
-                    <div key={category} className="p-4 border-t-2 border-[#00E6FF] bg-[#00E6FF]/5 rounded-t-lg">
-                        <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#00E6FF]">{category}</h3>
-                    </div>
-                ))}
+                {CATEGORIES.map(category => {
+                    const categoryColor = {
+                        'Policies & Best Practice': '#3B82F6', // Blue
+                        'Technical Enforcement': '#8B5CF6',    // Violet
+                        'User Education': '#F59E0B'            // Amber
+                    }[category] || '#00E6FF';
+
+                    return (
+                        <div key={category} className="p-4 border-t-2 bg-white/5 rounded-t-lg" style={{ borderColor: categoryColor, backgroundColor: `${categoryColor}10` }}>
+                            <h3 className="font-mono text-sm font-bold uppercase tracking-widest" style={{ color: categoryColor }}>{category}</h3>
+                        </div>
+                    );
+                })}
             </div>
 
             {/* Table Rows */}
             {THEMES.map(theme => {
                 const themeColor = {
-                    'Security': '#00E6FF',
-                    'Reliability': '#D946EF',
-                    'Cost Control': '#10B981'
+                    'Security': '#F43F5E',      // Rose/Red
+                    'Reliability': '#D946EF',   // Fuchsia
+                    'Cost Control': '#10B981'   // Emerald
                 }[theme] || '#00E6FF';
                 
                 return (
@@ -195,6 +203,12 @@ export default function N8nGuidebook() {
                     {/* Cells */}
                     {CATEGORIES.map(category => {
                         const cellCards = getCardsForCell(category, theme);
+                        const categoryColor = {
+                            'Policies & Best Practice': '#3B82F6', // Blue
+                            'Technical Enforcement': '#8B5CF6',    // Violet
+                            'User Education': '#F59E0B'            // Amber
+                        }[category] || '#00E6FF';
+
                         return (
                             <div key={`${theme}-${category}`} className="p-4 bg-white/5 rounded-lg border border-white/5 min-h-[150px] flex flex-col gap-3">
                                 {cellCards.map(card => (
@@ -203,15 +217,20 @@ export default function N8nGuidebook() {
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => handleCardSelect(card)}
-                                        className="w-full text-left p-4 bg-[#1A1A1A] border border-white/10 rounded transition-all group relative"
-                                        style={{ borderColor: 'rgba(255,255,255,0.1)' }}
+                                        className="w-full text-left p-4 border border-white/10 rounded transition-all group relative"
+                                        style={{ 
+                                            backgroundColor: `${categoryColor}10`, // 6% opacity (approx)
+                                            borderColor: `${categoryColor}30`
+                                        }}
                                         onMouseEnter={(e) => {
-                                            e.currentTarget.style.borderColor = themeColor;
-                                            e.currentTarget.style.boxShadow = `0 4px 12px ${themeColor}1A`; // 10% opacity hex
+                                            e.currentTarget.style.borderColor = categoryColor;
+                                            e.currentTarget.style.boxShadow = `0 4px 12px ${categoryColor}25`;
+                                            e.currentTarget.style.backgroundColor = `${categoryColor}20`;
                                         }}
                                         onMouseLeave={(e) => {
-                                            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+                                            e.currentTarget.style.borderColor = `${categoryColor}30`;
                                             e.currentTarget.style.boxShadow = 'none';
+                                            e.currentTarget.style.backgroundColor = `${categoryColor}10`;
                                         }}
                                     >
                                         <div className="flex justify-between items-start mb-2">
