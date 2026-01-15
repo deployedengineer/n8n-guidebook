@@ -92,7 +92,7 @@ export default function N8nGuidebook() {
 
         <div className="flex items-center gap-4">
              <Link href="/">
-                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">🢨 Back Home</a>
+                <a className="text-sm font-medium text-gray-400 hover:text-[#00E6FF] transition-colors">⬅ Home</a>
              </Link>
             <a href="mailto:hello@deployed.engineer" className="text-primary hover:text-primary/80 transition-colors">Contact</a>
         </div>
