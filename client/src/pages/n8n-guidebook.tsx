@@ -49,10 +49,10 @@ export default function N8nGuidebook() {
             </div>
             <div className="flex flex-col">
               <span className="font-display font-bold text-xl tracking-tight leading-none text-white group-hover:text-[#00E6FF] transition-colors">
-                deployed.engineer
+                forward.deployed.engineer
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#00E6FF]/70">
-                Guidebook Edition
+                n8n Enablement Handbook
               </span>
             </div>
           </a>
@@ -73,7 +73,7 @@ export default function N8nGuidebook() {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-4xl md:text-5xl font-bold mb-4 leading-tight text-white"
           >
-            Engineering Resource <span className="text-[#00E6FF]">Cards</span>
+            n8n Enablement <span className="text-[#00E6FF]">Handbook</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -81,8 +81,23 @@ export default function N8nGuidebook() {
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
           >
-            Browse scalable patterns and architectural blueprints for mission-critical deployments.
-          </motion.p>
+              n8n is an incredibly powerful tool for personal and enterprise users alike. And with great power comes great responsibility. </motion.p>
+            <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
+              >
+              If you are tasked with rolling n8n out to a few hundred or thousand employees, there are several factors you’ll want to think through to enable your organization to use n8n successfully and securely.
+            </motion.p>
+            <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
+              >
+              This guidebook shines the light on the factors you’ll want to plan for before opening up access to n8n across the org.</motion.p>
+          
 
           {/* Controls */}
           <motion.div 
