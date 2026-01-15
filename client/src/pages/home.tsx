@@ -136,8 +136,8 @@ export default function Home() {
             </div>
 
             {/* Service 3: Enablement */}
-            <Link href="/n8n-guidebook">
-              <a className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-accent/30 group cursor-pointer">
+            <a href="#/n8n-guidebook">
+              <span className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-accent/30 group cursor-pointer">
                 <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                   <Rocket className="w-5 h-5 text-accent" />
                 </div>
@@ -145,8 +145,8 @@ export default function Home() {
                   <h3 className="font-display font-bold text-lg mb-1 group-hover:text-accent transition-colors">Enablement</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">View Guide →</span></p>
                 </div>
-              </a>
-            </Link>
+              </span>
+            </a>
 
              {/* Service 4: Hackathons */}
             <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-white/30 group">
@@ -198,15 +198,13 @@ export default function Home() {
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
             </a>
 
-            <Link href="/n8n-guidebook">
-              <a 
+            <a href="#/n8n-guidebook" 
                 className="group relative inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-white/20 text-foreground font-bold text-lg rounded-none clip-path-slant hover:bg-white/5 hover:border-accent transition-all duration-300 overflow-hidden"
                 style={{ clipPath: "polygon(5% 0, 100% 0, 100% 100%, 0% 100%)" }}
               >
                 <span className="relative z-10 group-hover:text-accent transition-colors">Open Guidebook</span>
                 <Rocket className="w-5 h-5 relative z-10 group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
               </a>
-            </Link>
           </motion.div>
         </motion.div>
       </main>
