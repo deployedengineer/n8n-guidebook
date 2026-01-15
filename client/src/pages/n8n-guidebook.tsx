@@ -190,15 +190,6 @@ export default function N8nGuidebook() {
                                     >
                                         <div className="flex justify-between items-start mb-2">
                                             <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug flex-1 pr-2">{card.title}</h4>
-                                            {card.level && (
-                                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono uppercase tracking-wider ${
-                                                    card.level === 'Basic' ? 'bg-green-500/20 text-green-400' :
-                                                    card.level === 'Intermediate' ? 'bg-yellow-500/20 text-yellow-400' :
-                                                    'bg-red-500/20 text-red-400'
-                                                }`}>
-                                                    {card.level.substring(0, 3)}
-                                                </span>
-                                            )}
                                         </div>
                                     </motion.button>
                                 ))}

@@ -120,7 +120,7 @@ themes:
 - Security
 level: Basic
 notes: |
-Use PostgreSQL (version 13+) as the backing database for production n8n deployments. SQLite is suitable only for development and testing; it does not support queue mode, multiple instances, or high concurrency.
+```Use PostgreSQL (version 13+) as the backing database for production n8n deployments. SQLite is suitable only for development and testing; it does not support queue mode, multiple instances, or high concurrency.```
 
 **Why PostgreSQL:**
 - Supports queue mode (required for scalability and reliability)
