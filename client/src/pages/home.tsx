@@ -105,7 +105,7 @@ export default function Home() {
             variants={itemVariants}
             className="text-xl md:text-2xl text-foreground font-dark max-w-3xl mb-12 leading-relaxed"
           >
-            In the AI age, enablement is the difference between promise and profit.
+            In the AI age, deployment is the difference between promise and profit.
           </motion.p>
 
           {/* Services Grid */}
