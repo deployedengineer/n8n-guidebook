@@ -7,6 +7,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { cards, CATEGORIES, THEMES, Card } from "@/data/cards";
 import heroBg from "@assets/generated_images/abstract_n8n_workflow_nodes_connecting_in_a_dark_digital_void.png";
 
+// Helper to slugify text
+const toSlug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 export default function N8nGuidebook() {
   const [location, setLocation] = useLocation();
   const search = useSearch();
@@ -17,10 +20,11 @@ export default function N8nGuidebook() {
   // Sync URL with selected card
   useEffect(() => {
     const params = new URLSearchParams(search);
-    const cardId = params.get("card");
+    const cardSlug = params.get("card");
     
-    if (cardId) {
-      const card = cards.find(c => c.id === cardId);
+    if (cardSlug) {
+      // Find card by slugified title OR id (backward compatibility)
+      const card = cards.find(c => toSlug(c.title) === cardSlug || c.id === cardSlug);
       if (card) setSelectedCard(card);
     } else {
       setSelectedCard(null);
@@ -29,7 +33,7 @@ export default function N8nGuidebook() {
 
   const handleCardSelect = (card: Card) => {
     const params = new URLSearchParams(search);
-    params.set("card", card.id);
+    params.set("card", toSlug(card.title));
     setLocation(`${location}?${params.toString()}`);
   };
 
