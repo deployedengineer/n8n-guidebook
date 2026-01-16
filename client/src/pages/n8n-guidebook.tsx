@@ -165,11 +165,14 @@ export default function N8nGuidebook() {
                   </div>
                   <div className="flex items-center gap-2 mb-2">
                     <h3 className="font-bold text-lg text-white">Security</h3>
+                  </div>
+                  <p className="text-white-700 text-sm font-medium leading-relaxed flex items-center gap-1.5">
+                    How do I secure n8n and workflow data?
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center" data-testid="tooltip-security-info">
-                            <Info className="w-4 h-4" />
+                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center shrink-0" data-testid="tooltip-security-info">
+                            <Info className="w-3.5 h-3.5" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl z-[100]">
@@ -177,9 +180,6 @@ export default function N8nGuidebook() {
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
-                  </div>
-                  <p className="text-white-700 text-sm font-medium leading-relaxed">
-                    How do I secure n8n and workflow data?
                   </p>
                 </div>
 
