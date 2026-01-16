@@ -1,5 +1,5 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users } from "lucide-react";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users, Info } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useHashSearch } from "@/hooks/use-hash-search";
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -159,24 +159,29 @@ export default function N8nGuidebook() {
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group cursor-help">
-                        <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
-                          <Shield className="w-6 h-6 text-[#F43F5E]" />
-                        </div>
-                        <h3 className="font-bold text-lg text-white mb-2">Security</h3>
-                        <p className="text-white-700 text-sm font-medium leading-relaxed">
-                          How do I secure n8n and workflow data?
-                        </p>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl">
-                      <p className="text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
+                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
+                    <Shield className="w-6 h-6 text-[#F43F5E]" />
+                  </div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <h3 className="font-bold text-lg text-white">Security</h3>
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors" data-testid="tooltip-security-info">
+                            <Info className="w-4 h-4" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl">
+                          <p className="text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  </div>
+                  <p className="text-white-700 text-sm font-medium leading-relaxed">
+                    How do I secure n8n and workflow data?
+                  </p>
+                </div>
 
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
                   <div className="mb-4 w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50">
