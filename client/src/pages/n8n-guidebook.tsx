@@ -93,7 +93,7 @@ export default function N8nGuidebook() {
       </div>
 
       {/* Navigation */}
-      <nav className="relative z-10 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center border-b border-white/5 bg-[#0B111E]/80 backdrop-blur-sm">
+      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center border-b border-white/5 bg-[#0B111E]/80 backdrop-blur-sm">
         <Link href="/">
           <a className="flex items-center gap-3 group cursor-pointer">
             <div className="relative w-10 h-10 flex items-center justify-center">
@@ -120,12 +120,12 @@ export default function N8nGuidebook() {
       </nav>
 
       {/* Header */}
-      <header className="relative z-10 pt-16 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
+      <header className="relative z-10 pt-32 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="max-w-4xl">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-4xl md:text-5xl font-bold mb-4 leading-tight text-white"
+            className="font-display text-4xl md:text-5xl font-bold mb-4 leading-tight text-white sticky top-24 md:top-28 z-40 py-6 bg-[#0B111E]/95 backdrop-blur-xl border-b border-white/5 shadow-2xl -mx-6 px-6 md:-mx-12 md:px-12 w-[calc(100%+3rem)] md:w-[calc(100%+6rem)]"
           >
             n8n Enablement <span className="text-[#00E6FF]">Guidebook</span>
           </motion.h1>
