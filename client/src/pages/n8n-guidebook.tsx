@@ -138,7 +138,7 @@ export default function N8nGuidebook() {
                 <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-light">
                   <span className="text-white font-medium">n8n is an incredibly powerful tool</span> for personal and enterprise users alike. The advantages to equipping your entire organization with the power of n8n are clear to most of us by now.
                 </p>
-                <div className="pl-6 border-l-2 border-[#00E6FF]/30 mt-6 italic text-gray-400">
+                <div className="mt-6 italic text-gray-400">
                   <p>
                     But with great power comes great responsibility. If you are tasked with an enterprise-scale roll out of n8n, there are several factors you’ll want to think through in order to deploy n8n successfully and securely.
                   </p>
