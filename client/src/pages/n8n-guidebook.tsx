@@ -140,7 +140,7 @@ export default function N8nGuidebook() {
                 </p>
                 <div className="pl-6 border-l-2 border-[#00E6FF]/30 mt-6 italic text-gray-400">
                   <p>
-                    I have spent years leading post-sales at n8n. This guidebook is a distillation of the solutions and strategies that have worked at scale for my enterprise customers.
+                    I have spent years leading post-sales at n8n. This guidebook is a distillation of the solutions and strategies that have enabled my enterprise customers - hundreds of them - to deploy n8n at scale in their organizations.
                   </p>
                 </div>
               </div>
@@ -150,11 +150,11 @@ export default function N8nGuidebook() {
             <ScrollSection delay={0.1}>
               <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4 flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-sm font-mono text-[#00E6FF]">?</span>
-                Three Key Questions
+                Three Questions
               </h2>
               
               <div className="mb-8 text-gray-400 text-lg leading-relaxed max-w-2xl">
-                Before you open the floodgates for everyone to use n8n in your organization, there are 3 themes you'll need to think about
+                Ask yourself these three questions before rolling out n8n across yoru entire organization to de-risk your rollout becoming shelfware.
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
@@ -163,9 +163,10 @@ export default function N8nGuidebook() {
                     <Shield className="w-6 h-6 text-[#F43F5E]" />
                   </div>
                   <h3 className="font-bold text-lg text-white mb-2">Security</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    How do I secure n8n and the inputs/outputs to workflows?
+                  <p> {/* className="text-gray-400 text-sm leading-relaxed"> */}
+                    How do I secure n8n and the workflow data?
                   </p>
+                    <p className="text-gray-400 text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
                 </div>
 
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
