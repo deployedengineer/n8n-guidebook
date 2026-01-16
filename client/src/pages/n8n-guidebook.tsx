@@ -193,12 +193,12 @@ export default function N8nGuidebook() {
             {/* Section 3: The Answer */}
             <ScrollSection delay={0.1}>
               <div className="relative pl-8 md:pl-12 py-2">
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#00E6FF] via-[#D946EF] to-[#10B981] rounded-full opacity-50" />
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B] rounded-full opacity-50" />
                 <h3 className="font-display text-2xl font-bold text-white mb-6">The Solution Mix</h3>
                 <ul className="space-y-6">
                   <li className="flex gap-4 items-start">
-                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#00E6FF]/20 flex items-center justify-center">
-                      <div className="w-2 h-2 rounded-full bg-[#00E6FF]" />
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#3B82F6]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#3B82F6]" />
                     </div>
                     <div>
                       <strong className="text-white block mb-1">Policies</strong>
@@ -206,8 +206,8 @@ export default function N8nGuidebook() {
                     </div>
                   </li>
                   <li className="flex gap-4 items-start">
-                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#D946EF]/20 flex items-center justify-center">
-                      <div className="w-2 h-2 rounded-full bg-[#D946EF]" />
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
                     </div>
                     <div>
                       <strong className="text-white block mb-1">Configuration</strong>
@@ -215,8 +215,8 @@ export default function N8nGuidebook() {
                     </div>
                   </li>
                   <li className="flex gap-4 items-start">
-                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#10B981]/20 flex items-center justify-center">
-                      <div className="w-2 h-2 rounded-full bg-[#10B981]" />
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#F59E0B]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
                     </div>
                     <div>
                       <strong className="text-white block mb-1">Education</strong>
