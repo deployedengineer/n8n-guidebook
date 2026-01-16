@@ -5,6 +5,7 @@ import { useHashSearch } from "@/hooks/use-hash-search";
 import { useState, useMemo, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cards, CATEGORIES, THEMES, Card } from "@/data/cards";
 import heroBg from "@assets/generated_images/abstract_n8n_workflow_nodes_connecting_in_a_dark_digital_void.png";
 
@@ -158,16 +159,24 @@ export default function N8nGuidebook() {
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
-                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
-                    <Shield className="w-6 h-6 text-[#F43F5E]" />
-                  </div>
-                  <h3 className="font-bold text-lg text-white mb-2">Security</h3>
-                  <p> {/* className="text-gray-400 text-sm leading-relaxed"> */}
-                    How do I secure n8n and the workflow data?
-                  </p>
-                    <p className="text-gray-400 text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
-                </div>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group cursor-help">
+                        <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
+                          <Shield className="w-6 h-6 text-[#F43F5E]" />
+                        </div>
+                        <h3 className="font-bold text-lg text-white mb-2">Security</h3>
+                        <p className="text-white-700 text-sm font-medium leading-relaxed">
+                          How do I secure n8n and workflow data?
+                        </p>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl">
+                      <p className="text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
 
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
                   <div className="mb-4 w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50">
