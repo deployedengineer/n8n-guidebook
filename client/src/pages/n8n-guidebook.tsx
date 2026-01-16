@@ -114,7 +114,7 @@ export default function N8nGuidebook() {
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
           >
-            Practical guidance for enabling n8n across your company at scale.
+            Practical guidance distilled from years of leading post-sales and enablement for enterprise customers at n8n.
           </motion.p>
 
           {/* Controls */}
