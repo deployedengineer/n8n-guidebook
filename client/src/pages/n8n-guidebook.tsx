@@ -168,11 +168,11 @@ export default function N8nGuidebook() {
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors" data-testid="tooltip-security-info">
+                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center" data-testid="tooltip-security-info">
                             <Info className="w-4 h-4" />
                           </button>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl">
+                        <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl z-[100]">
                           <p className="text-sm leading-relaxed">How do I prevent credential leaks, unauthorized access, and the inevitable "someone hardcoded the API key" disaster?</p>
                         </TooltipContent>
                       </Tooltip>
