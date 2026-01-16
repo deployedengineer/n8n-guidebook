@@ -1,5 +1,5 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users, Info, HelpCircle } from "lucide-react";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users, Info, HelpCircle, Rocket, CheckCircle } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useHashSearch } from "@/hooks/use-hash-search";
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -167,7 +167,7 @@ export default function N8nGuidebook() {
                     <h3 className="font-bold text-lg text-white">Security</h3>
                   </div>
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
-                    How do I secure n8n and workflow data?
+                    Keep your n8n instances and their data secure.
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -188,8 +188,20 @@ export default function N8nGuidebook() {
                     <Activity className="w-6 h-6 text-[#D946EF]" />
                   </div>
                   <h3 className="font-bold text-lg text-white mb-2">Reliability</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    How do I make sure n8n keeps running and preventing users from taking down the instance?
+                  <p className="text-white-700 text-sm font-medium leading-relaxed">
+                    Make n8n available all the time your colleagues need it.
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button className="ml-1 text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center align-baseline shrink-0" data-testid="tooltip-security-info">
+                              <HelpCircle className="w-3.5 h-3.5" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl z-[100]">
+                            <p className="text-sm leading-relaxed">How do I prevent workflows from crashing production at 2 AM—and stop users from building the infinite loop that takes down the entire instance?</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
                   </p>
                 </div>
 
@@ -198,8 +210,20 @@ export default function N8nGuidebook() {
                     <DollarSign className="w-6 h-6 text-[#10B981]" />
                   </div>
                   <h3 className="font-bold text-lg text-white mb-2">Cost Control</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    How can ensure that the quota we have bought delivers value to our organization?
+                  <p className="text-white-700 text-sm font-medium leading-relaxed">
+                    Ensure that the quota we have bought delivers value to our organization.
+                      <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button className="ml-1 text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center align-baseline shrink-0" data-testid="tooltip-security-info">
+                                <HelpCircle className="w-3.5 h-3.5" />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl z-[100]">
+                              <p className="text-sm leading-relaxed">How do I ensure our $500K n8n deployment doesn't turn into 200 abandoned workflows that save zero hours?</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                   </p>
                 </div>
               </div>
@@ -209,15 +233,15 @@ export default function N8nGuidebook() {
             <ScrollSection delay={0.1}>
               <div className="relative pl-8 md:pl-12 py-2">
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B] rounded-full opacity-50" />
-                <h3 className="font-display text-2xl font-bold text-white mb-6">The Solution Mix</h3>
+                <h3 className="font-display text-2xl font-bold text-white mb-6">Three Levers That Drive Enterprise Automation Success</h3>
                 <ul className="space-y-6">
                   <li className="flex gap-4 items-start">
                     <div className="mt-1 min-w-5 h-5 rounded-full bg-[#3B82F6]/20 flex items-center justify-center">
                       <div className="w-2 h-2 rounded-full bg-[#3B82F6]" />
                     </div>
                     <div>
-                      <strong className="text-white block mb-1">Policies</strong>
-                      <span className="text-gray-400">The actions that you as an enablement team commit to adopting.</span>
+                      <strong className="text-white block mb-1">Set Policies & Adopt Best Practice</strong>
+                      <span className="text-gray-400">The non-negotiables you commit to. Not bureaucracy — lean guardrails that secure your deployment.</span>
                     </div>
                   </li>
                   <li className="flex gap-4 items-start">
@@ -225,8 +249,8 @@ export default function N8nGuidebook() {
                       <div className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
                     </div>
                     <div>
-                      <strong className="text-white block mb-1">Configuration</strong>
-                      <span className="text-gray-400">Setting n8n up with a pragmatic set of limits that govern usage.</span>
+                      <strong className="text-white block mb-1">Technical Set Up & Config</strong>
+                      <span className="text-gray-400">Technical limits that prevent disasters before they happen. Do it so you sleep better.</span>
                     </div>
                   </li>
                   <li className="flex gap-4 items-start">
@@ -234,8 +258,8 @@ export default function N8nGuidebook() {
                       <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
                     </div>
                     <div>
-                      <strong className="text-white block mb-1">Education</strong>
-                      <span className="text-gray-400">Empowering end users to become assets in your mission.</span>
+                      <strong className="text-white block mb-1">User Education</strong>
+                      <span className="text-gray-400">Turn end users into allies who build maintainable workflows—not liabilities who create technical debt you inherit six months later.</span>
                     </div>
                   </li>
                 </ul>
@@ -249,10 +273,10 @@ export default function N8nGuidebook() {
                   <BookOpen className="w-10 h-10 text-[#00E6FF] shrink-0" />
                   <div className="space-y-4">
                     <p className="text-lg text-gray-300 leading-relaxed">
-                      This guidebook breaks down practical considerations that you’ll need to apply to your organization and circumstances in order to achieve a successful deployment of n8n.
+                        This guidebook organizes deployment patterns into a decision matrix. Find exactly what you need based on your technical challenge and organizational environment.
                     </p>
                     <p className="text-sm text-gray-500">
-                      <span className="text-[#00E6FF]">Pro Tip:</span> Use the search bar below to find specific guidelines. Typing 'credentials' will return guidelines on educating end users as well as policy recommendations.
+                      <span className="text-[#00E6FF]">Pro Tip:</span> Use the search bar to find specific guidelines fast. Try "credential," "webhook", or "monitor" to surface relevant patterns across policy, technical enforcement, and user education.
                     </p>
                   </div>
                 </div>
@@ -395,6 +419,82 @@ export default function N8nGuidebook() {
             )})}
         </div>
       </main>
+
+      {/* CTA Section */}
+      <section className="relative z-10 px-6 md:px-12 pb-24 pt-12 max-w-7xl mx-auto border-t border-white/5">
+        <ScrollSection>
+          <div className="text-center mb-16">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+              You Have the Playbook. Now Deploy It.
+            </h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              This guidebook gives you the patterns. Implementation depends on your pace:
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* DIY */}
+            <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00E6FF]/30 transition-all group flex flex-col">
+              <div className="w-12 h-12 rounded-lg bg-[#00E6FF]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Users className="w-6 h-6 text-[#00E6FF]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">DIY with Support</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
+                Best for: Teams with 1+ technical resources, no urgent timeline
+              </p>
+              <div className="space-y-3">
+                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-center text-sm font-medium text-white transition-colors border border-white/5 hover:border-[#00E6FF]/30">
+                  Download templates
+                </a>
+                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-center text-sm font-medium text-white transition-colors border border-white/5 hover:border-[#00E6FF]/30">
+                  Join Slack community
+                </a>
+              </div>
+            </div>
+
+            {/* Guided Pilot */}
+            <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#8B5CF6]/30 transition-all group relative overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 p-3 bg-[#8B5CF6]/20 rounded-bl-xl border-l border-b border-[#8B5CF6]/20">
+                 <CheckCircle className="w-4 h-4 text-[#8B5CF6]" />
+              </div>
+              <div className="w-12 h-12 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Search className="w-6 h-6 text-[#8B5CF6]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Guided Pilot Review</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
+                Best for: Evaluating build vs. buy, need expert validation
+              </p>
+              <div className="mt-auto">
+                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-center text-sm font-bold text-white transition-colors shadow-lg shadow-[#8B5CF6]/25">
+                  Book 30-minute review call
+                </a>
+              </div>
+            </div>
+
+             {/* Done-With-You */}
+             <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#F59E0B]/30 transition-all group flex flex-col">
+              <div className="w-12 h-12 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Rocket className="w-6 h-6 text-[#F59E0B]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Done-With-You Implementation</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
+                Best for: Must ship in &lt;60 days, need embedded expertise
+              </p>
+              <div className="mt-auto">
+                <a href="#" className="block w-full py-3 px-4 rounded-lg border border-[#F59E0B] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-white text-center text-sm font-bold transition-all">
+                  Explore engagement
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 text-center">
+             <p className="text-lg text-gray-300 font-medium italic">
+               "The automation debt compounds daily. Your competitors aren't waiting."
+             </p>
+          </div>
+        </ScrollSection>
+      </section>
 
       {/* Card Details Modal */}
       <Dialog open={!!selectedCard} onOpenChange={(open) => !open && handleCloseModal()}>
