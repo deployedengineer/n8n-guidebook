@@ -82,7 +82,7 @@ export default function N8nGuidebook() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B111E] text-[#E0E0E0] overflow-hidden font-sans selection:bg-[#00E6FF] selection:text-[#0B111E]">
+    <div className="min-h-screen bg-[#0B111E] text-[#E0E0E0] overflow-hidden font-sans selection:bg-[#00E6FF] selection:text-[#0B111E]" ref={containerRef}>
       {/* Background with Overlay */}
       <div className="fixed inset-0 z-0 pointer-events-none">
          <div 
