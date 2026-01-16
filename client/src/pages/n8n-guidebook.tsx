@@ -250,7 +250,7 @@ export default function N8nGuidebook() {
                     </div>
                     <div>
                       <strong className="text-white block mb-1">Technical Set Up & Config</strong>
-                      <span className="text-gray-400">Technical limits that prevent disasters before they happen. Do it so you sleep better.</span>
+                      <span className="text-gray-400">Configure technical limits that prevent disasters before they happen. Sleep better as a result.</span>
                     </div>
                   </li>
                   <li className="flex gap-4 items-start">
@@ -259,7 +259,7 @@ export default function N8nGuidebook() {
                     </div>
                     <div>
                       <strong className="text-white block mb-1">User Education</strong>
-                      <span className="text-gray-400">Turn end users into allies who build maintainable workflows—not liabilities who create technical debt you inherit six months later.</span>
+                      <span className="text-gray-400">Turn end users into allies who build maintainable workflows; not liabilities who create technical debt you inherit six months later.</span>
                     </div>
                   </li>
                 </ul>
@@ -435,10 +435,12 @@ export default function N8nGuidebook() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* DIY */}
             <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00E6FF]/30 transition-all group flex flex-col">
-              <div className="w-12 h-12 rounded-lg bg-[#00E6FF]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Users className="w-6 h-6 text-[#00E6FF]" />
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-lg bg-[#00E6FF]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                  <Users className="w-6 h-6 text-[#00E6FF]" />
+                </div>
+                <h3 className="text-xl font-bold text-white">DIY with Support</h3>
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">DIY with Support</h3>
               <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
                 Best for: Teams with 1+ technical resources, no urgent timeline
               </p>
@@ -454,13 +456,15 @@ export default function N8nGuidebook() {
 
             {/* Guided Pilot */}
             <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#8B5CF6]/30 transition-all group relative overflow-hidden flex flex-col">
-              <div className="absolute top-0 right-0 p-3 bg-[#8B5CF6]/20 rounded-bl-xl border-l border-b border-[#8B5CF6]/20">
+              {/* <div className="absolute top-0 right-0 p-3 bg-[#8B5CF6]/20 rounded-bl-xl border-l border-b border-[#8B5CF6]/20">
                  <CheckCircle className="w-4 h-4 text-[#8B5CF6]" />
+              </div> */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                  <Search className="w-6 h-6 text-[#8B5CF6]" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Guided Pilot Review</h3>
               </div>
-              <div className="w-12 h-12 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Search className="w-6 h-6 text-[#8B5CF6]" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Guided Pilot Review</h3>
               <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
                 Best for: Evaluating build vs. buy, need expert validation
               </p>
@@ -473,10 +477,12 @@ export default function N8nGuidebook() {
 
              {/* Done-With-You */}
              <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#F59E0B]/30 transition-all group flex flex-col">
-              <div className="w-12 h-12 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Rocket className="w-6 h-6 text-[#F59E0B]" />
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                  <Rocket className="w-6 h-6 text-[#F59E0B]" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Done-With-You Implementation</h3>
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">Done-With-You Implementation</h3>
               <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
                 Best for: Must ship in &lt;60 days, need embedded expertise
               </p>
