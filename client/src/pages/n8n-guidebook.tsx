@@ -105,7 +105,7 @@ export default function N8nGuidebook() {
                 Forward.Deployed.Engineer
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#00E6FF]/70">
-                [RESOURCES]
+                [RESOURCES] n8n Enablement Guidebook
               </span>
             </div>
           </a>
