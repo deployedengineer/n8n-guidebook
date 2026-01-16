@@ -144,7 +144,7 @@ export default function Home() {
                   </div>
                   <h3 className="font-display font-bold text-lg group-hover:text-accent transition-colors">Enablement</h3>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">View Guide →</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">n8n Enablement Guide →</span></p>
               </span>
             </a>
 
@@ -187,7 +187,7 @@ export default function Home() {
           </motion.div>
 
           {/* CTA */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+          {/* <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
             <a 
               href="mailto:hello@deployed.engineer" 
               className="group relative inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-bold text-lg rounded-none clip-path-slant hover:bg-primary/90 transition-all duration-300 overflow-hidden"
@@ -205,8 +205,8 @@ export default function Home() {
                 <span className="relative z-10 group-hover:text-accent transition-colors">Open Guidebook</span>
                 <Rocket className="w-5 h-5 relative z-10 group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
               </a>
-          </motion.div>
-        </motion.div>
+          </motion.div>*/}
+        </motion.div>  
       </main>
 
       {/* Decorative Elements */}
