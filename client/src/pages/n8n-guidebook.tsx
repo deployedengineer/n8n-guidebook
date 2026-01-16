@@ -215,7 +215,7 @@ export default function N8nGuidebook() {
                     <h3 className="font-bold text-lg text-white">Cost Control</h3>
                   </div>
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
-                    Ensure that the quota we have bought delivers value to our organization.
+                    Ensure that n8n delivers value to our organization, pronto.
                       <TooltipProvider>
                           <Tooltip>
                             <TooltipTrigger asChild>
