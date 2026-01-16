@@ -390,7 +390,7 @@ export default function N8nGuidebook() {
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => handleCardSelect(card)}
-                                        className="w-full text-left p-4 border border-white/10 rounded transition-all group relative min-h-[80px] flex items-center"
+                                        className="w-full text-left p-3 border border-white/10 rounded transition-all group relative min-h-[56px] flex items-center"
                                         style={{ 
                                             backgroundColor: `${categoryColor}10`, // 6% opacity (approx)
                                             borderColor: `${categoryColor}30`
