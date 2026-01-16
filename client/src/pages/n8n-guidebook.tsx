@@ -187,7 +187,7 @@ export default function N8nGuidebook() {
                   <div className="mb-4 w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50">
                     <Activity className="w-6 h-6 text-[#D946EF]" />
                   </div>
-                  <h3 className="font-bold text-lg text-white mb-2">Reliability</h3>
+                  
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
                     Make n8n available all the time your colleagues need it.
                       <TooltipProvider>
@@ -435,21 +435,16 @@ export default function N8nGuidebook() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* DIY */}
             <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#00E6FF]/30 transition-all group flex flex-col">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-[#00E6FF]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                  <Users className="w-6 h-6 text-[#00E6FF]" />
-                </div>
-                <h3 className="text-xl font-bold text-white">DIY with Support</h3>
-              </div>
-              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
-                Best for: Teams with 1+ technical resources, no urgent timeline
+              {/* <div className="w-12 h-12 rounded-lg bg-[#00E6FF]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Users className="w-6 h-6 text-[#00E6FF]" />
+              </div> */}
+              <h3 className="text-xl font-bold text-white mb-2">DIY with Support</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 tracking-wider flex-grow">
+                Best for: Enabling small teams with limited technical resources.
               </p>
               <div className="space-y-3">
-                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-center text-sm font-medium text-white transition-colors border border-white/5 hover:border-[#00E6FF]/30">
-                  Download templates
-                </a>
-                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-center text-sm font-medium text-white transition-colors border border-white/5 hover:border-[#00E6FF]/30">
-                  Join Slack community
+                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-white/5 text-center text-sm font-medium text-white transition-colors border border-white/5">
+                  Coming Soon
                 </a>
               </div>
             </div>
@@ -459,35 +454,31 @@ export default function N8nGuidebook() {
               {/* <div className="absolute top-0 right-0 p-3 bg-[#8B5CF6]/20 rounded-bl-xl border-l border-b border-[#8B5CF6]/20">
                  <CheckCircle className="w-4 h-4 text-[#8B5CF6]" />
               </div> */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                  <Search className="w-6 h-6 text-[#8B5CF6]" />
-                </div>
-                <h3 className="text-xl font-bold text-white">Guided Pilot Review</h3>
-              </div>
-              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
-                Best for: Evaluating build vs. buy, need expert validation
+              {/* <div className="w-12 h-12 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Search className="w-6 h-6 text-[#8B5CF6]" />
+              </div> */}
+              <h3 className="text-xl font-bold text-white mb-2">Regular Office Hours</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 tracking-wider flex-grow">
+                Best for: Supporting key enablement team members in order to overcome blocks as they arise, and guidance on stakeholder management.
               </p>
               <div className="mt-auto">
-                <a href="#" className="block w-full py-3 px-4 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-center text-sm font-bold text-white transition-colors shadow-lg shadow-[#8B5CF6]/25">
-                  Book 30-minute review call
+                <a href="mailto:hello@deployed.engineer" className="block w-full py-3 px-4 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-center text-sm font-bold text-white transition-colors shadow-lg shadow-[#8B5CF6]/25">
+                  Book first call
                 </a>
               </div>
             </div>
 
              {/* Done-With-You */}
              <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#F59E0B]/30 transition-all group flex flex-col">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-                  <Rocket className="w-6 h-6 text-[#F59E0B]" />
-                </div>
-                <h3 className="text-xl font-bold text-white">Done-With-You Implementation</h3>
-              </div>
-              <p className="text-sm font-medium text-gray-400 mb-8 uppercase tracking-wider flex-grow">
-                Best for: Must ship in &lt;60 days, need embedded expertise
+              {/* <div className="w-12 h-12 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Rocket className="w-6 h-6 text-[#F59E0B]" />
+              </div> */}
+              <h3 className="text-xl font-bold text-white mb-2">Done-With-You Implementation</h3>
+              <p className="text-sm font-medium text-gray-400 mb-8 tracking-wider flex-grow">
+                Best for: Enabling teams of &gt;100 people in &lt;60 days. Embedded expertise from someone who has 'been there, done that'.
               </p>
               <div className="mt-auto">
-                <a href="#" className="block w-full py-3 px-4 rounded-lg border border-[#F59E0B] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-white text-center text-sm font-bold transition-all">
+                <a href="mailto:hello@deployed.engineer" className="block w-full py-3 px-4 rounded-lg border border-[#F59E0B] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-white text-center text-sm font-bold transition-all">
                   Explore engagement
                 </a>
               </div>
@@ -496,7 +487,8 @@ export default function N8nGuidebook() {
 
           <div className="mt-16 text-center">
              <p className="text-lg text-gray-300 font-medium italic">
-               "The automation debt compounds daily. Your competitors aren't waiting."
+               Your team knows automation is critical for your organization to thrive. </p>
+              <p className="text-lg text-gray-300 font-medium italic"> You're in a position to drive this change. Let's make it happen.
              </p>
           </div>
         </ScrollSection>
