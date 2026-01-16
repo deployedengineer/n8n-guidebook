@@ -384,7 +384,7 @@ notes: |
   - **`DB_SSL_MODE=require`:** Enforce TLS for database connections
   - **`DB_POOL_SIZE`:** Connection pool size for database (tune based on concurrency)
 
-  **Cost Control Variables:**
+  **Value Realization Variables:**
   - **`EXECUTIONS_MODE=queue`:** Required for fair scheduling and preventing single workflows from monopolizing resources
   - **`WEBHOOK_TUNNEL_REDIS_HOST`:** Use Redis for webhook queueing in distributed setups
 
