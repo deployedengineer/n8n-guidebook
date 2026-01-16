@@ -166,12 +166,12 @@ export default function N8nGuidebook() {
                   <div className="flex items-center gap-2 mb-2">
                     <h3 className="font-bold text-lg text-white">Security</h3>
                   </div>
-                  <p className="text-white-700 text-sm font-medium leading-relaxed flex items-center gap-1.5">
+                  <p className="text-white-700 text-sm font-medium leading-relaxed">
                     How do I secure n8n and workflow data?
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button className="text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center shrink-0" data-testid="tooltip-security-info">
+                          <button className="ml-1 text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center align-baseline shrink-0" data-testid="tooltip-security-info">
                             <Info className="w-3.5 h-3.5" />
                           </button>
                         </TooltipTrigger>
