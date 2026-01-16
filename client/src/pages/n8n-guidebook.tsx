@@ -212,7 +212,7 @@ export default function N8nGuidebook() {
                     <div className="w-12 h-12 rounded-lg bg-[#10B981]/10 flex items-center justify-center border border-[#10B981]/20 group-hover:border-[#10B981]/50 shrink-0">
                       <DollarSign className="w-6 h-6 text-[#10B981]" />
                     </div>
-                    <h3 className="font-bold text-lg text-white">Cost Control</h3>
+                    <h3 className="font-bold text-lg text-white">Value Realization</h3>
                   </div>
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
                     Ensure that n8n delivers value to our organization, pronto.
@@ -354,7 +354,7 @@ export default function N8nGuidebook() {
                 const themeColor = {
                     'Security': '#F43F5E',      // Rose/Red
                     'Reliability': '#D946EF',   // Fuchsia
-                    'Cost Control': '#10B981'   // Emerald
+                    'Value Realization': '#10B981'   // Emerald
                 }[theme] || '#00E6FF';
                 
                 return (

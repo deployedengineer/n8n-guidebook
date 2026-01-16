@@ -7,4 +7,4 @@ export type { Card, CardLink };
 export const cards: Card[] = parseCards(rawCardsMarkdown);
 
 export const CATEGORIES = ['Policies & Best Practice', 'Technical Enforcement', 'User Education'];
-export const THEMES = ['Security', 'Reliability', 'Cost Control'];
+export const THEMES = ['Security', 'Reliability', 'Value Realization'];

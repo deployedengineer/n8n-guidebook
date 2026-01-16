@@ -4,7 +4,7 @@ title: Centralized Credential Management with Scoped Access
 category: Policies & Best Practice
 themes:
   - Security
-  - Cost Control
+  - Value Realization
 level: Basic
 notes: |
   Have your core IT/SRE team provision and manage company-wide credentials rather than allowing individual users to bring their own. This ensures that spend caps can be set per-key and each key is scoped precisely for it's intended use. The core IT team can then share credentials into specific projects where only authorized users can access them.
@@ -73,7 +73,7 @@ category: Policies & Best Practice
 themes:
   - Security
   - Reliability
-  - Cost Control
+  - Value Realization
 level: Intermediate
 notes: |
   Require central IT or nominated admins to review all workflows before they are activated in production. Use a standardized checklist to assess security, stability, and cost risks.
@@ -150,7 +150,7 @@ id: p7
 title: Log Streaming Policy for Execution Cost and Quota Management
 category: Policies & Best Practice
 themes:
-  - Cost Control
+  - Value Realization
   - Reliability
 level: Intermediate
 notes: |
@@ -178,7 +178,7 @@ id: p8
 title: LLM Cost Management and AI Node Monitoring Policy
 category: Policies & Best Practice
 themes:
-  - Cost Control
+  - Value Realization
   - Reliability
 level: Intermediate
 notes: |
@@ -369,7 +369,7 @@ title: Execution and Database Environment Variables
 category: Technical Enforcement
 themes:
   - Reliability
-  - Cost Control
+  - Value Realization
 level: Intermediate
 notes: |
   Configure execution and database environment variables to optimize performance, control resource usage, and enforce reliability policies.
@@ -455,7 +455,7 @@ id: ue3
 title: Execution Triggers and Cost Awareness
 category: User Education
 themes:
-  - Cost Control
+  - Value Realization
 level: Basic
 notes: |
   Teach all n8n users how execution triggers work and how to avoid high-cost mistakes like unbounded loops or excessive polling.
@@ -486,7 +486,7 @@ title: Workflow Testing and Error Handling
 category: User Education
 themes:
   - Reliability
-  - Cost Control
+  - Value Realization
 level: Intermediate
 notes: |
   Train workflow creators to thoroughly test and implement error handling before deploying to production.
@@ -530,7 +530,7 @@ title: Personal vs. Company-Wide Credentials
 category: User Education
 themes:
   - Security
-  - Cost Control
+  - Value Realization
 level: Basic
 notes: |
   Teach users to distinguish between company-wide credentials (shared service accounts managed by IT) vs. personal OAuth2 connections that access individual user data.
@@ -548,3 +548,24 @@ links:
   - text: Secure Credential Handling in Large Projects
     url: https://community.n8n.io/t/what-strategies-ensure-secure-credential-handling-in-large-n8n-automation-projects/250389
 ---
+id: ue6
+title: Empower Department Champions for Knowledge Multiplication
+category: User Education
+themes:
+  - Security
+  - Reliability
+  - Value Realization
+level: Intermediate
+notes: |
+  Identify and empower 1–2 curious, influential team members per department to become automation champions. Provide them with additional training, tools, and support so they can multiply the impact of your central automation team across the organization.
+
+  Champions become the bridge between automation experts and business users in their departments. They evangelize best practices, unblock their peers, conduct informal training, and feed feedback back to the central team on what's working and what's missing.
+
+  Investment in champions scales adoption faster than top-down mandates. Select self-motivated people with credibility in their department who are genuinely excited about automation, not obligated participants.
+links:
+  - text: GitHub: Activating internal AI champions
+    url: https://resources.github.com/enterprise/activating-internal-ai-champions/
+  - text: UIPath: How to create a team of champions
+    url: https://www.uipath.com/blog/automation/how-to-create-a-team-of-champions-for-your-automation-coe
+  - text: OpenAI: Grow a network of internal champions
+    url: https://academy.openai.com/public/clubs/champions-ecqup/resources/grow-a-network-of-internal-champions 
