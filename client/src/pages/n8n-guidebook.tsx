@@ -1,8 +1,8 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useHashSearch } from "@/hooks/use-hash-search";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cards, CATEGORIES, THEMES, Card } from "@/data/cards";
@@ -11,6 +11,21 @@ import heroBg from "@assets/generated_images/abstract_n8n_workflow_nodes_connect
 // Helper to slugify text
 const toSlug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+// Scroll Section Component
+const ScrollSection = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay, ease: "easeOut" }}
+      className="mb-12 md:mb-20 last:mb-0"
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 export default function N8nGuidebook() {
   const [location, setLocation] = useLocation();
   const search = useHashSearch();
@@ -18,6 +33,12 @@ export default function N8nGuidebook() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
 
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+  
   // Sync URL with selected card
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -108,14 +129,117 @@ export default function N8nGuidebook() {
           >
             n8n Enablement <span className="text-[#00E6FF]">Guidebook</span>
           </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-8"
-          >
-            Practical guidance distilled from years of leading post-sales and enablement for enterprise customers at n8n.
-          </motion.p>
+
+          <div className="space-y-12 md:space-y-24 py-8 md:py-12">
+            
+            {/* Section 1: Intro */}
+            <ScrollSection>
+              <div className="prose prose-invert prose-lg max-w-3xl">
+                <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-light">
+                  <span className="text-white font-medium">n8n is an incredibly powerful tool</span> for personal and enterprise users alike. The advantages to equipping your entire organization with the power of n8n are clear to most of us by now.
+                </p>
+                <div className="pl-6 border-l-2 border-[#00E6FF]/30 mt-6 italic text-gray-400">
+                  <p>
+                    But with great power comes great responsibility. If you are tasked with an enterprise-scale roll out of n8n, there are several factors you’ll want to think through in order to deploy n8n successfully and securely.
+                  </p>
+                </div>
+              </div>
+            </ScrollSection>
+
+            {/* Section 2: Three Questions */}
+            <ScrollSection delay={0.1}>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-sm font-mono text-[#00E6FF]">?</span>
+                Three Key Questions
+              </h2>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
+                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
+                    <Shield className="w-6 h-6 text-[#F43F5E]" />
+                  </div>
+                  <h3 className="font-bold text-lg text-white mb-2">Security</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    How do I secure n8n and the inputs/outputs to workflows?
+                  </p>
+                </div>
+
+                <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
+                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50">
+                    <Activity className="w-6 h-6 text-[#D946EF]" />
+                  </div>
+                  <h3 className="font-bold text-lg text-white mb-2">Reliability</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    How do I make sure n8n keeps running and preventing users from taking down the instance?
+                  </p>
+                </div>
+
+                <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
+                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#10B981]/10 flex items-center justify-center border border-[#10B981]/20 group-hover:border-[#10B981]/50">
+                    <DollarSign className="w-6 h-6 text-[#10B981]" />
+                  </div>
+                  <h3 className="font-bold text-lg text-white mb-2">Cost Control</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    How can ensure that the quota we have bought delivers value to our organization?
+                  </p>
+                </div>
+              </div>
+            </ScrollSection>
+
+            {/* Section 3: The Answer */}
+            <ScrollSection delay={0.1}>
+              <div className="relative pl-8 md:pl-12 py-2">
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#00E6FF] via-[#D946EF] to-[#10B981] rounded-full opacity-50" />
+                <h3 className="font-display text-2xl font-bold text-white mb-6">The Solution Mix</h3>
+                <ul className="space-y-6">
+                  <li className="flex gap-4 items-start">
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#00E6FF]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#00E6FF]" />
+                    </div>
+                    <div>
+                      <strong className="text-white block mb-1">Policies</strong>
+                      <span className="text-gray-400">The actions that you as an enablement team commit to adopting.</span>
+                    </div>
+                  </li>
+                  <li className="flex gap-4 items-start">
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#D946EF]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#D946EF]" />
+                    </div>
+                    <div>
+                      <strong className="text-white block mb-1">Configuration</strong>
+                      <span className="text-gray-400">Setting n8n up with a pragmatic set of limits that govern usage.</span>
+                    </div>
+                  </li>
+                  <li className="flex gap-4 items-start">
+                    <div className="mt-1 min-w-5 h-5 rounded-full bg-[#10B981]/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-[#10B981]" />
+                    </div>
+                    <div>
+                      <strong className="text-white block mb-1">Education</strong>
+                      <span className="text-gray-400">Empowering end users to become assets in your mission.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </ScrollSection>
+
+            {/* Section 4: Guidebook Intro */}
+            <ScrollSection delay={0.1}>
+              <div className="bg-gradient-to-r from-white/5 to-transparent p-6 md:p-8 rounded-2xl border border-white/10">
+                <div className="flex flex-col md:flex-row gap-6 items-start">
+                  <BookOpen className="w-10 h-10 text-[#00E6FF] shrink-0" />
+                  <div className="space-y-4">
+                    <p className="text-lg text-gray-300 leading-relaxed">
+                      This guidebook breaks down practical considerations that you’ll need to apply to your organization and circumstances in order to achieve a successful deployment of n8n.
+                    </p>
+                    <p className="text-sm text-gray-500">
+                      <span className="text-[#00E6FF]">Pro Tip:</span> Use the search bar below to find specific guidelines. Typing 'credentials' will return guidelines on educating end users as well as policy recommendations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </ScrollSection>
+
+          </div>
 
           {/* Controls */}
           <motion.div 
