@@ -144,7 +144,7 @@ export default function Home() {
                   </div>
                   <h3 className="font-display font-bold text-lg group-hover:text-accent transition-colors">Enablement</h3>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">n8n Enablement Guide →</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking hurdles and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">n8n Enablement Guide →</span></p>
               </span>
             </a>
 

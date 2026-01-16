@@ -152,22 +152,25 @@ category: Policies & Best Practice
 themes:
   - Cost Control
   - Reliability
-level: Advanced
+level: Intermediate
 notes: |
-  <p><strong>Stream execution logs</strong> to external observability platforms (Splunk, Datadog, Elastic, Prometheus) to track n8n execution costs, forecast spending, and prevent quota overruns.</p>
+  Stream execution logs to external observability platforms (Splunk, Datadog, Elastic, Prometheus) to track n8n execution costs, forecast spending, and prevent quota overruns.
   
-  <p><strong>Monitor per workflow/project:</strong> Execution count trends, monthly spending pace vs. budget, and spike detection. Alert when any project exceeds 80% of monthly quota or execution rate anomalies are detected.</p>
+  Monitor per workflow/project: Execution count trends, monthly spending pace vs. budget, and spike detection. Alert when any project exceeds 80% of monthly quota or execution rate anomalies are detected.
   
-  <p><strong>Enable chargeback:</strong> Attribute execution costs to business units/teams for accurate cost allocation and accountability. Identify high-cost workflows for optimization opportunities.</p>
 links:
   - text: n8n Log Streaming Documentation
     url: https://docs.n8n.io/log-streaming/
   - text: n8n Cost Optimization Strategies for Scale
     url: https://wednesday.is/writing-articles/n8n-cost-optimization-strategies-for-scale
-  - text: Building Comprehensive n8n Workflow Monitoring
+  - text: Building Comprehensive n8n Workflow Monitoring (Reddit)
     url: https://www.reddit.com/r/automation/comments/1kh394b/building_a_tool_for_comprehensive_n8n_workflow/
   - text: n8n Execution Data Management
     url: https://docs.n8n.io/hosting/scaling/execution-data/
+  - text: n8n Execution Advantage & Pricing Model
+    url: https://blog.n8n.io/n8n-execution-advantage/
+  - text: Prometheus metrics in n8n
+    url: https://docs.n8n.io/hosting/configuration/configuration-examples/prometheus/
 
 
 ---
@@ -179,18 +182,17 @@ themes:
   - Reliability
 level: Intermediate
 notes: |
-  <p><strong>Monitor AI/LLM node usage</strong> via execution logs and custom metadata to track token consumption, API call costs, and prevent runaway spend from expensive generative models.</p>
+  Monitor AI/LLM node usage via execution logs and custom metadata to track token consumption, API call costs, and prevent runaway spend from expensive generative models.
   
-  <p><strong>Implementation:</strong> Set execution cost metadata in workflows (estimated cost per run). Log LLM token counts and model names per execution. Stream to cost monitoring tools to aggregate spend across workflows.</p>
+  Implementation: Set execution cost metadata in workflows (estimated cost per run). Log LLM token counts and model names per execution. Stream to cost monitoring tools to aggregate spend across workflows.
   
-  <p><strong>Guardrails:</strong> Set token limits per workflow, implement conditional execution (only call LLM if necessary), use cheaper models for non-critical tasks, and batch requests to reduce API calls.</p>
+  Guardrails: Set token limits per workflow, implement conditional execution (only call LLM if necessary), use cheaper models for non-critical tasks, and batch requests to reduce API calls.
 links:
   - text: LLM Usage Tracker & Cost Monitor Workflow Template
     url: https://n8n.io/workflows/7398-llm-usage-tracker-and-cost-monitor-with-node-level-analytics-v2/
   - text: n8n Cost Optimization Guide for AI Workflows
     url: https://www.clixlogix.com/cost-optimization-guide-for-n8n-ai-workflows/
-  - text: n8n Execution Advantage & Pricing Model
-    url: https://blog.n8n.io/n8n-execution-advantage/
+
 
 ---
 id: te1
@@ -522,4 +524,27 @@ notes: |
 
 links:
 
+---
+id: ue5
+title: Personal vs. Company-Wide Credentials
+category: User Education
+themes:
+  - Security
+  - Cost Control
+level: Basic
+notes: |
+  Teach users to distinguish between company-wide credentials (shared service accounts managed by IT) vs. personal OAuth2 connections that access individual user data.
+
+  Company-wide credentials are shared API keys for services like Anthropic, OpenAI, Stripe, or internal databases. These are managed centrally by IT with usage caps and cost controls, and used for workflows serving the entire organization.
+
+  Personal OAuth2 credentials are individual user connections (e.g., "Sign in with Google" to access personal Gmail, Calendar, Drive). These are user-owned, should not typically be shared, and grant access only to that user's data.
+
+  Key principle: Never share personal credentials for company-wide workflows; request IT to provision shared service accounts. Personal OAuth tokens should only be used for individual productivity automation.
+links:
+  - text: OAuth2 vs API Keys in n8n (Guide)
+    url: https://automategeniushub.com/guide-to-n8n-credentials/
+  - text: Managing Credentials in n8n for Companies (Community)
+    url: https://community.n8n.io/t/how-do-companies-manage-credentials-in-n8n-internally/176952
+  - text: Secure Credential Handling in Large Projects
+    url: https://community.n8n.io/t/what-strategies-ensure-secure-credential-handling-in-large-n8n-automation-projects/250389
 ---

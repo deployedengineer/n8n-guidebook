@@ -390,7 +390,7 @@ export default function N8nGuidebook() {
                                         whileHover={{ y: -2, scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => handleCardSelect(card)}
-                                        className="w-full text-left p-4 border border-white/10 rounded transition-all group relative"
+                                        className="w-full text-left p-4 border border-white/10 rounded transition-all group relative min-h-[80px] flex items-center"
                                         style={{ 
                                             backgroundColor: `${categoryColor}10`, // 6% opacity (approx)
                                             borderColor: `${categoryColor}30`
@@ -406,8 +406,8 @@ export default function N8nGuidebook() {
                                             e.currentTarget.style.backgroundColor = `${categoryColor}10`;
                                         }}
                                     >
-                                        <div className="flex justify-between items-start mb-2">
-                                            <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug flex-1 pr-2">{card.title}</h4>
+                                        <div className="w-full">
+                                            <h4 className="font-medium text-sm text-gray-200 group-hover:text-white leading-snug pr-2">{card.title}</h4>
                                         </div>
                                     </motion.button>
                                 ))}
