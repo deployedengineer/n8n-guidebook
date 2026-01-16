@@ -115,48 +115,48 @@ export default function Home() {
           >
              {/* Service 1: Training */}
             <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-primary/30 group">
-              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Brain className="w-5 h-5 text-primary" />
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors shrink-0">
+                  <Brain className="w-5 h-5 text-primary" />
+                </div>
+                <h3 className="font-display font-bold text-lg group-hover:text-primary transition-colors">Training</h3>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-lg mb-1">Training</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">Upskilling your team on the latest AI stacks and workflows.</p>
-              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">Upskilling your team on the latest AI stacks and workflows.</p>
             </div>
 
             {/* Service 2: Centre of Excellence */}
             <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-secondary/30 group">
-              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
-                <Target className="w-5 h-5 text-secondary" />
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-secondary/20 transition-colors shrink-0">
+                  <Target className="w-5 h-5 text-secondary" />
+                </div>
+                <h3 className="font-display font-bold text-lg group-hover:text-secondary transition-colors">CoE</h3>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-lg mb-1">CoE</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">Defining best practices and governance for sustainable growth.</p>
-              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">Defining best practices and governance for sustainable growth.</p>
             </div>
 
             {/* Service 3: Enablement */}
             <a href="#/n8n-guidebook">
               <span className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-accent/30 group cursor-pointer">
-                <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                  <Rocket className="w-5 h-5 text-accent" />
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors shrink-0">
+                    <Rocket className="w-5 h-5 text-accent" />
+                  </div>
+                  <h3 className="font-display font-bold text-lg group-hover:text-accent transition-colors">Enablement</h3>
                 </div>
-                <div>
-                  <h3 className="font-display font-bold text-lg mb-1 group-hover:text-accent transition-colors">Enablement</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">View Guide →</span></p>
-                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">Unblocking deployment and accelerating value delivery. <span className="text-accent text-xs uppercase tracking-wider ml-1">View Guide →</span></p>
               </span>
             </a>
 
              {/* Service 4: Hackathons */}
             <div className="flex flex-col gap-3 p-6 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all hover:border-white/30 group">
-              <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                <Code className="w-5 h-5 text-foreground" />
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-colors shrink-0">
+                  <Code className="w-5 h-5 text-foreground" />
+                </div>
+                <h3 className="font-display font-bold text-lg group-hover:text-white transition-colors">Hackathons</h3>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-lg mb-1">Hackathons</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">Rapid prototyping events to solve real business problems.</p>
-              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">Rapid prototyping events to solve real business problems.</p>
             </div>
           </motion.div>
 
