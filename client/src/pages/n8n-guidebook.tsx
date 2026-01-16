@@ -1,5 +1,5 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users, Info } from "lucide-react";
+import { Terminal, ChevronRight, X, ExternalLink, Search, Filter, Signal, Shield, Activity, DollarSign, BookOpen, Settings, Users, Info, HelpCircle } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useHashSearch } from "@/hooks/use-hash-search";
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -172,7 +172,7 @@ export default function N8nGuidebook() {
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <button className="ml-1 text-gray-500 hover:text-[#00E6FF] transition-colors inline-flex items-center align-baseline shrink-0" data-testid="tooltip-security-info">
-                            <Info className="w-3.5 h-3.5" />
+                            <HelpCircle className="w-3.5 h-3.5" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs bg-[#1A1A1A] border-white/10 text-white p-3 shadow-xl z-[100]">
