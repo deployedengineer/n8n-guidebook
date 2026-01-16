@@ -146,6 +146,53 @@ links:
     url: https://docs.n8n.io/embed/deployment/#backups
 
 ---
+id: p7
+title: Log Streaming Policy for Execution Cost and Quota Management
+category: Policies & Best Practice
+themes:
+  - Cost Control
+  - Reliability
+level: Advanced
+notes: |
+  <p><strong>Stream execution logs</strong> to external observability platforms (Splunk, Datadog, Elastic, Prometheus) to track n8n execution costs, forecast spending, and prevent quota overruns.</p>
+  
+  <p><strong>Monitor per workflow/project:</strong> Execution count trends, monthly spending pace vs. budget, and spike detection. Alert when any project exceeds 80% of monthly quota or execution rate anomalies are detected.</p>
+  
+  <p><strong>Enable chargeback:</strong> Attribute execution costs to business units/teams for accurate cost allocation and accountability. Identify high-cost workflows for optimization opportunities.</p>
+links:
+  - text: n8n Log Streaming Documentation
+    url: https://docs.n8n.io/log-streaming/
+  - text: n8n Cost Optimization Strategies for Scale
+    url: https://wednesday.is/writing-articles/n8n-cost-optimization-strategies-for-scale
+  - text: Building Comprehensive n8n Workflow Monitoring
+    url: https://www.reddit.com/r/automation/comments/1kh394b/building_a_tool_for_comprehensive_n8n_workflow/
+  - text: n8n Execution Data Management
+    url: https://docs.n8n.io/hosting/scaling/execution-data/
+
+
+---
+id: p8
+title: LLM Cost Management and AI Node Monitoring Policy
+category: Policies & Best Practice
+themes:
+  - Cost Control
+  - Reliability
+level: Intermediate
+notes: |
+  <p><strong>Monitor AI/LLM node usage</strong> via execution logs and custom metadata to track token consumption, API call costs, and prevent runaway spend from expensive generative models.</p>
+  
+  <p><strong>Implementation:</strong> Set execution cost metadata in workflows (estimated cost per run). Log LLM token counts and model names per execution. Stream to cost monitoring tools to aggregate spend across workflows.</p>
+  
+  <p><strong>Guardrails:</strong> Set token limits per workflow, implement conditional execution (only call LLM if necessary), use cheaper models for non-critical tasks, and batch requests to reduce API calls.</p>
+links:
+  - text: LLM Usage Tracker & Cost Monitor Workflow Template
+    url: https://n8n.io/workflows/7398-llm-usage-tracker-and-cost-monitor-with-node-level-analytics-v2/
+  - text: n8n Cost Optimization Guide for AI Workflows
+    url: https://www.clixlogix.com/cost-optimization-guide-for-n8n-ai-workflows/
+  - text: n8n Execution Advantage & Pricing Model
+    url: https://blog.n8n.io/n8n-execution-advantage/
+
+---
 id: te1
 title: Projects and RBAC for Workflow Isolation
 category: Technical Enforcement
@@ -376,7 +423,7 @@ links:
 
 ---
 id: ue2
-title: Credential Security and Handling
+title: Using Credentials
 category: User Education
 themes:
   - Security
@@ -463,4 +510,16 @@ notes: |
 links:
   - text: n8n Error Handling Best Practices
     url: https://docs.n8n.io/workflows/error-handling/
+---
+id: ue5
+title: Personal vs. Company Credentials
+category: User Education
+themes:
+  - Security
+level: Basic
+notes: |
+  Teach users to distinguish between company wide credentials (e.g. access to an company-wide Anthropic API credential) vs. a personal oAuth2 connection for reading their email. 
 
+links:
+
+---

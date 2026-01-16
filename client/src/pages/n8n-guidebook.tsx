@@ -136,11 +136,11 @@ export default function N8nGuidebook() {
             <ScrollSection>
               <div className="prose prose-invert prose-lg max-w-3xl">
                 <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-light">
-                  <span className="text-white font-medium">n8n is an incredibly powerful tool</span> for personal and enterprise users alike. The advantages to equipping your entire organization with the power of n8n are clear to most of us by now.
+                  <span className="text-white font-medium">Enablement professionals don't need another manual</span>. They need battle-tested solutions from someone who's deployed n8n in the trenches.
                 </p>
-                <div className="mt-6 italic text-gray-400">
+                <div className="pl-6 border-l-2 border-[#00E6FF]/30 mt-6 italic text-gray-400">
                   <p>
-                    But with great power comes great responsibility. If you are tasked with an enterprise-scale roll out of n8n, there are several factors you’ll want to think through in order to deploy n8n successfully and securely.
+                    I have spent years leading post-sales at n8n. This guidebook is a distillation of the solutions and strategies that have worked at scale for my enterprise customers.
                   </p>
                 </div>
               </div>
@@ -148,10 +148,15 @@ export default function N8nGuidebook() {
 
             {/* Section 2: Three Questions */}
             <ScrollSection delay={0.1}>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4 flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-sm font-mono text-[#00E6FF]">?</span>
                 Three Key Questions
               </h2>
+              
+              <div className="mb-8 text-gray-400 text-lg leading-relaxed max-w-2xl">
+                Before you open the floodgates for everyone to use n8n in your organization, there are 3 themes you'll need to think about
+              </div>
+
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
                   <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
