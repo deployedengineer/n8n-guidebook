@@ -10,8 +10,10 @@ notes: |
   Have your core IT/SRE team provision and manage company-wide credentials rather than allowing individual users to bring their own. This ensures that spend caps can be set per-key and each key is scoped precisely for it's intended use. The core IT team can then share credentials into specific projects where only authorized users can access them.
 
   **Key Benefits:**
-  - Enables cost controls at the service provider level (daily/weekly/monthly caps)
-  - Centralizes credential rotation and audit trails
+  - Enables cost controls at the service provider level (daily/weekly/monthly caps).
+  - Allows organization-wide services to be accessed by individual users without each needing to create/manage API keys.
+  - Allows for access / permissions scoping on a per-key basis.
+  - Centralizes credential rotation and audit trails.
 
 links:
   - text: n8n RBAC and Project-Based Access Control
@@ -34,11 +36,6 @@ notes: |
   - Generate new credentials in the target service
   - Update in n8n via the credentials interface
   - Test workflows to confirm functionality
-  - Deactivate old credentials in the source service
-
-links:
-  - text: NIST Cybersecurity Framework - Access Control
-    url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5
 
 ---
 id: p3
@@ -81,7 +78,7 @@ level: Intermediate
 notes: |
   Require central IT or nominated admins to review all workflows before they are activated in production. Use a standardized checklist to assess security, stability, and cost risks.
 
-  **Pre-Activation Review Checklist:**
+  **(Example) Pre-Activation Review Checklist:**
   - ✓ Credentials use the n8n credential selector (not hardcoded)
   - ✓ Webhook/API inputs are validated for type, range, and length
   - ✓ Error handling is configured with appropriate alerts
@@ -96,12 +93,11 @@ notes: |
 
   **Review Cadence:**
   - All production workflows require review before activation
-  - High-risk workflows (cost-intensive, PII-handling) get expedited reviews
-  - Updates to existing workflows also require review if they change logic or integrations
+  - Updates to existing workflows also require review. Use the n8n workflow diff feature for an easy visual diff.
 
 links:
-  - text: n8n Workflow Deployment Best Practices
-    url: https://docs.n8n.io/user-management/best-practices/
+  - text: n8n Workflow Diffs Feature
+    url: https://docs.n8n.io/source-control-environments/using/compare-changes/
 
 ---
 id: p5
@@ -114,51 +110,40 @@ level: Intermediate
 notes: |
   Maintain a documented policy for applying n8n updates and security patches. Define procedures for testing, approval, rollback, and communication.
 
-  **Policy Components:**
-  - **Security patches:** Apply within 7 days of release
-  - **Minor updates:** Apply within 30 days in non-production; schedule for production
-  - **Major version upgrades:** Test in staging first; plan maintenance window
-  - **Rollback procedure:** Document steps to revert if issues arise
-  - **Communication:** Notify users of planned maintenance windows 48 hours in advance
+  Typically, n8n releases new versions on Monday. I have recommended that enterprise customers upgrade at least once a month and upgrade to the latest patch version that was released at least 7 days ago (unless any critical security vulnerabilities have been found and patched in newer available versions).
 
-  **Staging Environment Testing:**
-  - Reproduce production data and workflow configurations
-  - Test all critical workflows post-update
-  - Verify integrations still function
-  - Confirm performance is acceptable
+  **Policy Components:**
+  - **Security patches:** Apply within 7 days of release.
+  - **Minor updates:** Apply within 30 days in non-production; schedule for production after testing.
+  - **Major version upgrades:** Test in staging first; plan maintenance window. Treat as a project.
+  - **Rollback procedure:** Document steps to revert if issues arise
+  - **Communication:** Notify users of planned maintenance windows 48 hours in advance for larger production deployments.
 
 links:
   - text: n8n Release Notes and Version History
-    url: https://github.com/n8n-io/n8n/releases
+    url: https://docs.n8n.io/release-notes/
 
 ---
 id: p6
-title: Backup and Disaster Recovery Policy
+title: Backup and Disaster Recovery Policy for n8n
 category: Policies & Best Practice
 themes:
   - Reliability
 level: Intermediate
 notes: |
-  Establish a backup strategy that covers the n8n database, configurations, and workflows. Define recovery objectives (RTO and RPO) and test recovery procedures regularly.
+  Establish a backup strategy that covers the n8n database, configurations, and workflows. Define recovery objectives and test recovery procedures regularly.
 
   **What to Back Up:**
-  - PostgreSQL database (credentials, execution history, user data)
+  - PostgreSQL database (credentials, execution history, user data and more)
   - Workflow definitions (JSON exports or Git commits)
   - n8n configuration and environment variables (encrypted)
-  - Encryption keys used for credential encryption
-
-  **Recovery Targets:**
-  - **RTO (Recovery Time Objective):** e.g., restore service within 4 hours
-  - **RPO (Recovery Point Objective):** e.g., lose no more than last 24 hours of data
-
-  **Testing:**
-  - Perform monthly restore drills to a non-production environment
-  - Verify data integrity and workflow functionality post-restore
-  - Document any issues and adjust procedures accordingly
+  - Encryption key(s) used for credential encryption. This will typically be specified as a file rather than a raw environment variable.
 
 links:
   - text: PostgreSQL Backup Best Practices
     url: https://www.postgresql.org/docs/current/backup.html
+  - text: n8n Backup Recommendation (very brief)
+    url: https://docs.n8n.io/embed/deployment/#backups
 
 ---
 id: te1
@@ -170,24 +155,24 @@ level: Basic
 notes: |
   Use n8n's Projects feature to isolate workflows and credentials by business domain, sensitivity level, or team. Assign role-based access control (RBAC) with granular permissions.
 
-  **Project Structure Example:**
-  - **Finance-prod:** Admin = Finance Lead; Editor = Finance Devs; Viewer = Auditors
-  - **HR-prod:** Admin = HR Manager; Editor = HR Devs; Viewer = Auditors
-  - **IT-Monitoring:** Viewer = All users (read-only audit visibility)
-
   **Access Levels:**
   - **Admin:** Create, edit, delete workflows and credentials; manage project members
-  - **Editor:** Create and edit workflows; use project credentials
-  - **Viewer:** Read-only access; monitor executions and view results
+  - **Editor:** Same as admin except managing project members or modifying project.
+  - **Viewer:** Read-only access to workflows, credentials (encrypted) and executions.
 
   **Security Benefits:**
   - Prevents cross-team access to sensitive data and credentials
-  - Limits blast radius if a workflow is compromised
-  - Enables per-project cost tracking and quota enforcement
+  - Can limit blast radius if a workflow is compromised
+  - Sets foundation for per-project cost tracking and quota enforcement.
+  - n8n Insights feature reports on a per-project basis.
 
 links:
   - text: n8n RBAC and Projects Documentation
     url: https://docs.n8n.io/user-management/rbac/projects/
+  - text: n8n Project Roles
+    url: https://docs.n8n.io/user-management/rbac/role-types/#project-editor
+  - text: DeepWiki: n8n Projects & Credential Management
+    url: https://deepwiki.com/n8n-io/n8n-docs/6.3-credential-management-and-sharing
 
 ---
 id: te2
@@ -199,19 +184,11 @@ level: Basic
 notes: |
   Enable MFA for all n8n users, especially admins and users with access to sensitive projects. MFA significantly reduces the risk of unauthorized access via credential compromise.
 
-  **MFA Methods Supported:**
-  - TOTP (Time-based One-Time Password) via authenticator apps (Google Authenticator, Authy, Microsoft Authenticator)
-  - Email-based codes (Enterprise)
-
-  **Implementation:**
-  - Require MFA at login for all users
-  - Enforce MFA for service accounts and automation users
-  - Test MFA setup during user onboarding
-  - Establish break-glass procedures for account recovery if MFA is lost
-
 links:
   - text: n8n User Management and Authentication
     url: https://docs.n8n.io/user-management/
+  - text: User Management and MFA environment variables
+    url: https://docs.n8n.io/hosting/configuration/environment-variables/user-management-smtp-2fa/
 
 ---
 id: te3
@@ -229,7 +206,7 @@ notes: |
   - **`N8N_BLOCK_FILE_ACCESS_TO_N8N_FILES`:** Block file access to internal n8n configuration
   - **`N8N_COMMUNITY_PACKAGES_ENABLED=false`:** Disable community nodes entirely to reduce supply-chain risk
   - **`N8N_UNVERIFIED_PACKAGES_ENABLED=false`:** Block unverified third-party packages even if community packages are enabled
-  - **`NODES_EXCLUDE`:** Allowlist of dangerous nodes (Code, HTTP Request, Execute Command) to restrict by default
+  - **`NODES_EXCLUDE`:** Block list of which nodes (e.g. Code, HTTP Request, Execute Command) to restrict
   - **`N8N_PYTHON_ENABLED=false`:** Disable Python execution if not needed
 
   **File-Based Secrets:**
@@ -247,6 +224,7 @@ title: Task Runners for Isolated Code Execution
 category: Technical Enforcement
 themes:
   - Security
+  - Reliability
 level: Advanced
 notes: |
   Deploy external task runners to isolate the execution of Code nodes (JavaScript, Python) from the main n8n process. This sandboxing prevents malicious or errant code from affecting the entire platform.
@@ -270,6 +248,8 @@ notes: |
 links:
   - text: n8n Task Runners and External Execution
     url: https://docs.n8n.io/hosting/configuration/task-runners/
+  - text: Task Runners Enviroment Variables
+    url: https://docs.n8n.io/hosting/configuration/environment-variables/task-runners/#n8n-instance-environment-variables
   - text: Hardening Task Runners
     url: https://docs.n8n.io/hosting/securing/hardening-task-runners/
 
@@ -282,7 +262,7 @@ themes:
   - Security
 level: Basic
 notes: |
-  Use only PostgreSQL (13+) in production deployments. SQLite is suitable only for small, non-critical single-user instances.
+  Use only PostgreSQL in production deployments. SQLite is suitable only for small, non-critical single-user instances.
 
   **Why PostgreSQL is Required:**
   - Supports queue mode and horizontal scaling (SQLite cannot)
@@ -310,7 +290,6 @@ title: Queue Mode for Scalability and Reliability
 category: Technical Enforcement
 themes:
   - Reliability
-  - Cost Control
 level: Advanced
 notes: |
   Deploy n8n in queue mode to separate webhook ingestion from workflow execution, enabling horizontal scaling and preventing resource contention.
@@ -361,6 +340,8 @@ notes: |
   - **`WEBHOOK_TUNNEL_REDIS_HOST`:** Use Redis for webhook queueing in distributed setups
 
 links:
+  - text: Card: Queue Mode for Scalability and Reliability
+    url: https://forward.deployed.engineer/#/n8n-guidebook?card=queue-mode-for-scalability-and-reliability
   - text: n8n Execution Environment Variables
     url: https://docs.n8n.io/hosting/configuration/environment-variables/executions/
   - text: n8n Database Configuration
@@ -431,7 +412,7 @@ notes: |
   Teach all n8n users how execution triggers work and how to avoid high-cost mistakes like unbounded loops or excessive polling.
 
   **Trigger Types and Costs:**
-  - **Webhooks:** One execution per incoming request (low cost if properly rate-limited)
+  - **Webhooks:** One execution per incoming request.
   - **Scheduled timers:** One execution per trigger interval; e.g., every hour = 24 executions/day
   - **Polling triggers:** One execution per interval; frequent polling = high cost
   - **Event-based triggers:** One execution per event (varies by source)
@@ -483,21 +464,3 @@ links:
   - text: n8n Error Handling Best Practices
     url: https://docs.n8n.io/workflows/error-handling/
 
----
-id: ue5
-title: Looping, Batching, and Rate Limiting
-category: User Education
-themes:
-  - Cost Control
-  - Reliability
-level: Intermediate
-notes: |
-  Teach workflow creators how to use loops, batching, and rate limiting responsibly to control costs and avoid system overload.
-
-  **Loop Risks and Best Practices:**
-  - Loops execute once per item in the loop array; looping over 100k items = 100k executions
-  - Always bound loops: set a maximum iteration count
-  - Use "Split in Batches" node to break large datasets into manageable chunks (e.g., 100 items per batch)
-  - Combine with a "Wait" node to spread load over time
-
-  **Batching Pattern:**
