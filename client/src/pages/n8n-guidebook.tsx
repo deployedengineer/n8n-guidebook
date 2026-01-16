@@ -160,10 +160,10 @@ export default function N8nGuidebook() {
 
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
-                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50">
-                    <Shield className="w-6 h-6 text-[#F43F5E]" />
-                  </div>
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-[#F43F5E]/10 flex items-center justify-center border border-[#F43F5E]/20 group-hover:border-[#F43F5E]/50 shrink-0">
+                      <Shield className="w-6 h-6 text-[#F43F5E]" />
+                    </div>
                     <h3 className="font-bold text-lg text-white">Security</h3>
                   </div>
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
@@ -184,10 +184,12 @@ export default function N8nGuidebook() {
                 </div>
 
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
-                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50">
-                    <Activity className="w-6 h-6 text-[#D946EF]" />
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-[#D946EF]/10 flex items-center justify-center border border-[#D946EF]/20 group-hover:border-[#D946EF]/50 shrink-0">
+                      <Activity className="w-6 h-6 text-[#D946EF]" />
+                    </div>
+                    <h3 className="font-bold text-lg text-white">Reliability</h3>
                   </div>
-                  
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
                     Make n8n available all the time your colleagues need it.
                       <TooltipProvider>
@@ -206,10 +208,12 @@ export default function N8nGuidebook() {
                 </div>
 
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors group">
-                  <div className="mb-4 w-12 h-12 rounded-lg bg-[#10B981]/10 flex items-center justify-center border border-[#10B981]/20 group-hover:border-[#10B981]/50">
-                    <DollarSign className="w-6 h-6 text-[#10B981]" />
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-[#10B981]/10 flex items-center justify-center border border-[#10B981]/20 group-hover:border-[#10B981]/50 shrink-0">
+                      <DollarSign className="w-6 h-6 text-[#10B981]" />
+                    </div>
+                    <h3 className="font-bold text-lg text-white">Cost Control</h3>
                   </div>
-                  <h3 className="font-bold text-lg text-white mb-2">Cost Control</h3>
                   <p className="text-white-700 text-sm font-medium leading-relaxed">
                     Ensure that the quota we have bought delivers value to our organization.
                       <TooltipProvider>
